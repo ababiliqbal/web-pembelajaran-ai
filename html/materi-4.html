@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 4 - Anatomi Data</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/materi-4.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-id="4">
+
+    <div class="container">
+        <button class="btn-back" onclick="window.location.href='materi.html'">🏠 Menu Utama</button>
+        <h2>4. Anatomi Data: X & y 🧬</h2>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-left: 5px solid #2196F3; border-radius: 5px; margin-bottom: 20px;">
+            <p style="margin: 0; font-size: 0.95em;">
+                <strong>Misi Anda:</strong> Data perumahan ini masih mentah. Anda harus memprosesnya melalui 3 Tahap Lab di bawah ini agar siap dipelajari oleh AI.
+            </p>
+        </div>
+
+        <p style="text-align:center; font-size:0.9em; color:#666; margin-bottom:10px;">Klik istilah di bawah jika bingung:</p>
+        
+        <div class="glossary-container">
+            <div class="term-card" onclick="showDefinition('fitur')">
+                <i class="fas fa-list-ul"></i> Fitur (X)
+            </div>
+            <div class="term-card" onclick="showDefinition('target')">
+                <i class="fas fa-bullseye"></i> Target (y)
+            </div>
+            <div class="term-card" onclick="showDefinition('shape')">
+                <i class="fas fa-ruler-combined"></i> Shape
+            </div>
+            <div class="term-card" onclick="showDefinition('matrix')">
+                <i class="fas fa-th"></i> Matriks
+            </div>
+        </div>
+        
+        <div id="termDescBox" class="term-description-box"></div>
+
+        <div id="lab1" class="lab-card active">
+            <span class="lab-badge">TAHAP 1: Seleksi</span>
+            <h3>🔍 Tentukan X dan y</h3>
+            <p>Klik judul kolom pada tabel di bawah ini. <br>
+               🔵 Pilih <strong>Biru (X)</strong> untuk Data Fitur (Soal).<br>
+               🔴 Pilih <strong>Merah (y)</strong> untuk Target Prediksi (Jawaban).
+            </p>
+
+            <div class="interactive-table">
+                <div class="col-group">
+                    <div class="col-header" onclick="selectCol(this, 'x')">Luas</div>
+                    <div class="col-cell">100</div><div class="col-cell">200</div><div class="col-cell">150</div>
+                </div>
+                <div class="col-group">
+                    <div class="col-header" onclick="selectCol(this, 'x')">Kamar</div>
+                    <div class="col-cell">2</div><div class="col-cell">4</div><div class="col-cell">3</div>
+                </div>
+                <div class="col-group">
+                    <div class="col-header" onclick="selectCol(this, 'x')">Lantai</div>
+                    <div class="col-cell">1</div><div class="col-cell">2</div><div class="col-cell">1</div>
+                </div>
+                <div class="col-group">
+                    <div class="col-header" onclick="selectCol(this, 'y')">HARGA</div>
+                    <div class="col-cell">500jt</div><div class="col-cell">900jt</div><div class="col-cell">750jt</div>
+                </div>
+            </div>
+
+            <button id="btnFinishLab1" class="btn-next-step" onclick="finishLab1()" disabled>Pilih minimal 1 X dan 1 y...</button>
+        </div>
+
+        <div id="lab2" class="lab-card">
+            <span class="lab-badge">TAHAP 2: Pemotongan</span>
+            <h3>✂️ Bagi Data: 80/20</h3>
+            <p>Data dari Tahap 1 sekarang harus dibelah. <br>Klik tombol untuk memotong 80% data untuk Latihan (Train) dan 20% untuk Ujian (Test).</p>
+
+            <div class="split-visualizer" id="visualSplit">
+                <div class="data-block" id="blockX">
+                    <div class="lbl-train">X_train<small>Soal Latihan</small></div>
+                    <div class="lbl-test">X_test<small>Soal Ujian</small></div>
+                </div>
+                <div class="data-block" id="blockY">
+                    <div class="lbl-train">y_train<small>Kunci Latih</small></div>
+                    <div class="lbl-test">y_test<small>Kunci Ujian</small></div>
+                </div>
+            </div>
+
+            <button id="btnRunAnim" class="btn-action" style="width:100%; margin-top:15px; background:var(--accent-color);" onclick="runSplitAnimation()">⚡ Lakukan Splitting</button>
+            
+            <button id="btnFinishLab2" class="btn-next-step" onclick="finishLab2()" style="display:none;">Lanjut ke Tahap 3...</button>
+        </div>
+
+        <div id="lab3" class="lab-card">
+            <span class="lab-badge">TAHAP 3: Coding</span>
+            <h3>💻 Verifikasi dengan Python</h3>
+            <p>Sekarang mari kita tulis kode Python untuk memverifikasi hasil pemotongan data menggunakan <code>.shape</code>.</p>
+
+            <div class="code-editor">
+                <div class="code-header">
+                    <span><i class="fab fa-python"></i> check_shape.py</span>
+                    <button class="btn-run-small" onclick="runPythonCode('output3')">▷ RUN CODE</button>
+                </div>
+                
+                <div class="code-body">
+<span class="kwd">from</span> sklearn.model_selection <span class="kwd">import</span> train_test_split
+
+<span class="cmt"># 1. Definisi X dan y (Dari Tahap 1)</span>
+X = df[[<span class="str">'Luas'</span>, <span class="str">'Kamar'</span>, <span class="str">'Lantai'</span>]]
+y = df[<span class="str">'Harga'</span>]
+
+<span class="cmt"># 2. Split Data (Dari Tahap 2)</span>
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+<span class="cmt"># 3. Cek Bentuk Data</span>
+<span class="kwd">print</span>(<span class="str">f"X_train shape: {X_train.shape}"</span>)
+<span class="kwd">print</span>(<span class="str">f"X_test shape : {X_test.shape}"</span>)
+                </div>
+            </div>
+
+            <div id="output3" class="console-output"></div>
+        </div>
+
+        <div class="materi-actions">
+            <a href="materi-3.html" class="btn-nav btn-prev">⬅️ Materi 3</a>
+            
+            <div class="custom-select-wrapper" id="jumpMenu">
+                <div class="custom-select-trigger" onclick="toggleJumpMenu()">
+                    <span>🚀 Lompat ke...</span>
+                    <div class="arrow"></div>
+                </div>
+                <div class="custom-options">
+                    <div class="custom-option" onclick="window.location.href='materi-1.html'">🐼 1. Pandas Dasar</div>
+                    <div class="custom-option" onclick="window.location.href='materi-2.html'">📊 2. Visualisasi</div>
+                    <div class="custom-option" onclick="window.location.href='materi-3.html'">✂️ 3. Split Data</div>
+                    <div class="custom-option" onclick="window.location.href='materi-4.html'">🧠 4. Train Test</div>
+                    <div class="custom-option" onclick="window.location.href='materi-5.html'">📈 5. Regresi Linear</div>
+                    <div class="custom-option" onclick="window.location.href='materi-6.html'">📝 6. Evaluasi Model</div>
+                    <div class="custom-option" onclick="window.location.href='materi-7.html'">📐 7. Metrics Error</div>
+                </div>
+            </div>
+
+            <a href="materi-5.html" class="btn-nav btn-next">Materi 5 ➡️</a>
+        </div>
+    </div>
+
+    <div class="nav-container">
+        <div class="nav-menu" id="navMenu">
+            <a href="../index.html" class="nav-item">🏠 Beranda</a>
+            <a href="materi.html" class="nav-item">📚 Menu Materi</a>
+            <div class="nav-item" id="btnSettings">⚙️ Pengaturan</div>
+            <a href="tentang.html" class="nav-item">👥 Tentang</a>
+        </div>
+        <button class="main-btn" id="mainNavBtn">☰</button>
+    </div>
+
+    <div id="settingsModal">
+        <h3>⚙️ Pengaturan</h3>
+        <span class="setting-label">Pilih Tema:</span>
+        <div class="setting-grid">
+            <button class="setting-btn theme-btn" data-theme="light" onclick="setTheme('light')">☀️ Terang</button>
+            <button class="setting-btn theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
+            <button class="setting-btn theme-btn" data-theme="future" onclick="setTheme('future')">🤖 Future</button>
+            <button class="setting-btn theme-btn" data-theme="feminine" onclick="setTheme('feminine')">🌸 Feminim</button>
+        </div>
+        <span class="setting-label">Efek Klik:</span>
+        <div class="setting-grid">
+            <button class="setting-btn effect-btn" data-effect="binary" onclick="setClickEffect('binary')">101 Biner</button>
+            <button class="setting-btn effect-btn" data-effect="geo" onclick="setClickEffect('geo')">🔺 Geometri</button>
+            <button class="setting-btn effect-btn" data-effect="none" onclick="setClickEffect('none')" style="grid-column: span 2;">🚫 Matikan</button>
+        </div>
+        <button onclick="closeSettings()" class="close-btn">Tutup</button>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/materi-4.js"></script>
+
+</body>
+</html>

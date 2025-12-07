@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 5 - Regresi Linear</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/materi-5.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-id="5">
+
+    <div class="container">
+        <button class="btn-back" onclick="window.location.href='materi.html'">🏠 Menu Utama</button>
+        <h2>5. Regresi Linear: Garis Peramal 📈</h2>
+        
+        <div style="background: #FFF8E1; padding: 15px; border-left: 5px solid #FFC107; border-radius: 5px; margin-bottom: 20px;">
+            <p style="margin: 0; font-size: 0.95em;">
+                <strong>Misi:</strong> Bagaimana cara meramal masa depan? <br>
+                Regresi Linear adalah teknik mencari <strong>Satu Garis Lurus</strong> yang bisa mewakili data. Contoh: Menebak harga rumah berdasarkan luas tanahnya.
+            </p>
+        </div>
+
+        <div class="concept-section">
+            <h3>📖 Kamus & Rumus (Klik untuk Paham)</h3>
+            <p style="text-align:center; font-size:0.9em; color:#666;">Rumus Matematika: <code style="background:#eee; padding:2px 5px; border-radius:3px;">y = mx + c</code></p>
+            
+            <div class="dict-grid">
+                <div class="dict-card" onclick="showConcept('slope', this)">
+                    <i class="fas fa-chart-line" style="color: #2196F3;"></i>
+                    <strong>Slope (m)</strong>
+                    <small>Kemiringan Garis</small>
+                </div>
+                <div class="dict-card" onclick="showConcept('intercept', this)">
+                    <i class="fas fa-map-marker-alt" style="color: #FF5722;"></i>
+                    <strong>Intercept (c)</strong>
+                    <small>Titik Awal</small>
+                </div>
+                <div class="dict-card" onclick="showConcept('residual', this)">
+                    <i class="fas fa-ruler-vertical" style="color: #9C27B0;"></i>
+                    <strong>Residual</strong>
+                    <small>Jarak Error</small>
+                </div>
+                <div class="dict-card" onclick="showConcept('bestfit', this)">
+                    <i class="fas fa-check-circle" style="color: #4CAF50;"></i>
+                    <strong>Best Fit Line</strong>
+                    <small>Garis Ajaib</small>
+                </div>
+            </div>
+
+            <div id="conceptDesc" class="concept-description-box">
+                👆 Klik kartu di atas untuk penjelasan sederhana.
+            </div>
+        </div>
+
+        <hr style="opacity: 0.1; margin: 30px 0;">
+
+        <div id="lab1" class="lab-card active">
+            <span class="lab-badge">TAHAP 1: Manual Fitting</span>
+            <h3>🎮 Game: Cari Garis Terbaik</h3>
+            <p>Tugasmu: Geser slider di bawah untuk memutar garis biru. Buat garis tersebut berada <strong>di tengah-tengah</strong> titik data agar Error-nya kecil.</p>
+
+            <div class="chart-stage">
+                <canvas id="canvasLab1"></canvas>
+                <div class="error-display">Total Error: <span id="errorVal">0</span></div>
+            </div>
+
+            <div class="slider-container">
+                <label>Atur Kemiringan (Slope/m):</label>
+                <input type="range" id="sliderSlope" min="-2" max="2" step="0.1" value="0" oninput="updateLab1()">
+            </div>
+
+            <div class="feedback-msg" id="feedbackLab1">Geser slider sampai error di bawah 180!</div>
+
+            <button id="btnFinishLab1" class="btn-next-step" onclick="finishLab1()" disabled>Terkunci (Kurangi Error dulu...)</button>
+        </div>
+
+        <div id="lab2" class="lab-card">
+            <span class="lab-badge">TAHAP 2: Konsep Error</span>
+            <h3>📏 Apa itu Error (Residual)?</h3>
+            <p>Garis merah yang kamu lihat adalah <strong>Residual</strong>. Itu adalah jarak antara "Tebakan Garis" dengan "Kenyataan (Titik)".<br>
+            Tujuan AI adalah membuat total panjang garis merah ini sependek mungkin.</p>
+
+            <div class="chart-stage">
+                <canvas id="canvasLab2"></canvas>
+            </div>
+
+            <button id="btnAutoFit" class="btn-action" style="width:100%;" onclick="runAutoFit()">⚡ Biarkan AI Mencari Garis Otomatis!</button>
+            
+            <button id="btnFinishLab2" class="btn-next-step" onclick="finishLab2()" style="display:none;">Lanjut ke Koding...</button>
+        </div>
+
+        <div id="lab3" class="lab-card">
+            <span class="lab-badge">TAHAP 3: Coding</span>
+            <h3>💻 Penerapan Scikit-Learn</h3>
+            <p>Di dunia nyata, kita tidak menggeser garis manual. Komputer menghitungnya dalam hitungan milidetik menggunakan <code>LinearRegression</code>.</p>
+
+            <div class="code-editor">
+                <div class="code-header">
+                    <span><i class="fab fa-python"></i> regresi.py</span>
+                    <button class="btn-run-small" onclick="runPythonCode('output3')">▷ RUN CODE</button>
+                </div>
+                <div class="code-body">
+<span class="kwd">from</span> sklearn.linear_model <span class="kwd">import</span> LinearRegression
+
+<span class="cmt"># 1. Siapkan Model (Si Otak Cerdas)</span>
+model = LinearRegression()
+
+<span class="cmt"># 2. Latih Model (Suruh dia cari garis terbaik dari data latihan)</span>
+model.fit(X_train, y_train)
+
+<span class="cmt"># 3. Lihat Hasil Rumus (y = mx + c)</span>
+<span class="kwd">print</span>(<span class="str">f"Kemiringan (m): {model.coef_}"</span>)
+<span class="kwd">print</span>(<span class="str">f"Titik Potong (c): {model.intercept_}"</span>)
+
+<span class="cmt"># 4. Prediksi (Ramal harga rumah seluas 200m)</span>
+prediksi = model.predict([[<span class="num">200</span>]]) 
+<span class="kwd">print</span>(<span class="str">f"Prediksi Harga: {prediksi}"</span>)
+                </div>
+            </div>
+
+            <div id="output3" class="console-output"></div>
+        </div>
+
+        <div class="materi-actions">
+            <a href="materi-4.html" class="btn-nav btn-prev">⬅️ Materi 4</a>
+            
+            <div class="custom-select-wrapper" id="jumpMenu">
+                <div class="custom-select-trigger" onclick="toggleJumpMenu()">
+                    <span>🚀 Lompat ke...</span>
+                    <div class="arrow"></div>
+                </div>
+                <div class="custom-options">
+                    <div class="custom-option" onclick="window.location.href='materi-1.html'">🐼 1. Pandas Dasar</div>
+                    <div class="custom-option" onclick="window.location.href='materi-2.html'">📊 2. Visualisasi</div>
+                    <div class="custom-option" onclick="window.location.href='materi-3.html'">✂️ 3. Split Data</div>
+                    <div class="custom-option" onclick="window.location.href='materi-4.html'">🧠 4. Train Test</div>
+                    <div class="custom-option" onclick="window.location.href='materi-5.html'">📈 5. Regresi Linear</div>
+                    <div class="custom-option" onclick="window.location.href='materi-6.html'">📝 6. Evaluasi Model</div>
+                    <div class="custom-option" onclick="window.location.href='materi-7.html'">📐 7. Metrics Error</div>
+                </div>
+            </div>
+
+            <a href="materi-6.html" class="btn-nav btn-next">Materi 6 ➡️</a>
+        </div>
+    </div>
+
+    <div class="nav-container">
+        <div class="nav-menu" id="navMenu">
+            <a href="../index.html" class="nav-item">🏠 Beranda</a>
+            <a href="materi.html" class="nav-item">📚 Menu Materi</a>
+            <div class="nav-item" id="btnSettings">⚙️ Pengaturan</div>
+            <a href="tentang.html" class="nav-item">👥 Tentang</a>
+        </div>
+        <button class="main-btn" id="mainNavBtn">☰</button>
+    </div>
+
+    <div id="settingsModal">
+        <h3>⚙️ Pengaturan</h3>
+        <span class="setting-label">Pilih Tema:</span>
+        <div class="setting-grid">
+            <button class="setting-btn theme-btn" data-theme="light" onclick="setTheme('light')">☀️ Terang</button>
+            <button class="setting-btn theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
+            <button class="setting-btn theme-btn" data-theme="future" onclick="setTheme('future')">🤖 Future</button>
+            <button class="setting-btn theme-btn" data-theme="feminine" onclick="setTheme('feminine')">🌸 Feminim</button>
+        </div>
+        <span class="setting-label">Efek Klik:</span>
+        <div class="setting-grid">
+            <button class="setting-btn effect-btn" data-effect="binary" onclick="setClickEffect('binary')">101 Biner</button>
+            <button class="setting-btn effect-btn" data-effect="geo" onclick="setClickEffect('geo')">🔺 Geometri</button>
+            <button class="setting-btn effect-btn" data-effect="none" onclick="setClickEffect('none')" style="grid-column: span 2;">🚫 Matikan</button>
+        </div>
+        <button onclick="closeSettings()" class="close-btn">Tutup</button>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/materi-5.js"></script>
+
+</body>
+</html>

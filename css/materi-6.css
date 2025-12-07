@@ -1,0 +1,189 @@
+/* --- STYLE MATERI 6 (EVALUASI MODEL) --- */
+
+/* CONTAINER LAB (STANDARD) */
+.lab-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    position: relative;
+    opacity: 0.5; /* Locked */
+    pointer-events: none;
+    transition: all 0.5s ease;
+    border-left: 5px solid #ccc;
+}
+
+.lab-card.active {
+    opacity: 1;
+    pointer-events: all;
+    border-left: 5px solid #03a9f4;
+}
+
+.lab-badge {
+    position: absolute;
+    top: -15px; left: 20px;
+    background: #333; color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+/* --- GLOSSARY TOOLTIP (ISTILAH) --- */
+.glossary-box {
+    margin-bottom: 30px;
+    text-align: center;
+}
+.glossary-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+.term {
+    background: #fff;
+    border: 1px solid #03a9f4;
+    color: #0277bd;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    cursor: help;
+    position: relative;
+    transition: 0.2s;
+}
+.term:hover {
+    background: #03a9f4;
+    color: white;
+}
+
+/* Tooltip Text */
+.term:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.85em;
+    width: 200px;
+    text-align: center;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* --- LAB 1: GRADING TABLE --- */
+.grading-table {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+}
+.g-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.5fr; /* 4 Kolom */
+    align-items: center;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9em;
+}
+.g-row.header {
+    background: #eee;
+    font-weight: bold;
+    color: #555;
+}
+.btn-grade {
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85em;
+    margin: 0 2px;
+    transition: 0.2s;
+    opacity: 0.8;
+}
+.btn-grade:hover { opacity: 1; transform: scale(1.05); }
+.btn-grade.pass { background: #4CAF50; color: white; }
+.btn-grade.fail { background: #F44336; color: white; }
+
+.score-box {
+    background: #333;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
+    animation: fadeIn 0.5s;
+}
+
+/* --- LAB 2: FIT VISUALIZER --- */
+.fit-visualizer {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+canvas#canvasFit {
+    width: 100%;
+    height: 200px;
+    border-bottom: 1px solid #eee;
+}
+.fit-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+.btn-fit {
+    background: #eee;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: 0.3s;
+}
+.btn-fit.active {
+    background: #03a9f4;
+    color: white;
+    font-weight: bold;
+    transform: scale(1.05);
+}
+.fit-description {
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: #555;
+    background: #f0f0f0;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* BUTTON NEXT */
+.btn-next-step {
+    display: block; width: 100%; padding: 12px;
+    background: var(--text-color); color: white;
+    border: none; border-radius: 8px; margin-top: 15px;
+    cursor: pointer; font-weight: bold; transition: 0.3s;
+}
+.btn-next-step:hover { background: var(--accent-color); }
+.btn-next-step:disabled { background: #ccc; cursor: not-allowed; }
+
+/* CODE EDITOR STANDARD */
+.code-editor { background: #1e1e1e; border-radius: 10px; overflow: hidden; text-align: left; }
+.code-header { background: #252526; padding: 10px 15px; color: #aaa; font-family: monospace; display: flex; justify-content: space-between; align-items: center; }
+.code-body { padding: 15px; color: #d4d4d4; font-family: 'Consolas', monospace; white-space: pre-wrap; font-size: 0.9em; }
+.kwd { color: #569cd6; } .str { color: #ce9178; } .cmt { color: #6a9955; }
+.btn-run-small { background: #4CAF50; color: white; border: none; padding: 5px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.8em; }
+.console-output { background: #f0f0f0; padding: 15px; border-left: 5px solid var(--accent-color); font-family: monospace; color: #333; margin-top: 15px; display: none; }
+.loading-spinner { font-weight: bold; color: var(--accent-color); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }

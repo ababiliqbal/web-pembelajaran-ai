@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Master - Pelajari Masa Depan</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+</head>
+<body>
+
+    <section id="hero-bg">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Kuasai Masa Depan dengan<br>
+                <span class="highlight-text">AI Master</span>
+            </h1>
+            <p class="hero-subtitle">
+                Jelajahi konsep kecerdasan buatan melalui visualisasi data interaktif, materi yang mendalam, dan simulasi langsung.
+            </p>
+            
+            <button onclick="window.location.href='html/materi.html'" class="cta-button">
+                Mulai Belajar Sekarang 🚀
+            </button>
+        </div>
+    </section>
+
+    <div class="nav-container">
+        <div class="nav-menu" id="navMenu">
+            <a href="#" class="nav-item" style="background:var(--accent-color); color:white;">🏠 Beranda</a>
+            <a href="html/materi.html" class="nav-item">📚 Materi & Kuis</a>
+            <div class="nav-item" id="btnSettings">⚙️ Pengaturan</div>
+            <a href="html/tentang.html" class="nav-item">👥 Tentang</a>
+        </div>
+        <button class="main-btn" id="mainNavBtn">☰</button>
+    </div>
+
+    <div id="settingsModal">
+        <h3>⚙️ Pengaturan Tampilan</h3>
+        
+        <span class="setting-label">Pilih Tema:</span>
+        <div class="setting-grid">
+            <button class="setting-btn theme-btn" data-theme="light" onclick="setTheme('light')">☀️ Terang</button>
+            <button class="setting-btn theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
+            <button class="setting-btn theme-btn" data-theme="future" onclick="setTheme('future')">🤖 Future</button>
+            <button class="setting-btn theme-btn" data-theme="feminine" onclick="setTheme('feminine')">🌸 Feminim</button>
+        </div>
+
+        <span class="setting-label">Efek Klik Mouse:</span>
+        <div class="setting-grid">
+            <button class="setting-btn effect-btn" data-effect="binary" onclick="setClickEffect('binary')">101 Biner</button>
+            <button class="setting-btn effect-btn" data-effect="geo" onclick="setClickEffect('geo')">🔺 Geometri</button>
+            <button class="setting-btn effect-btn" data-effect="none" onclick="setClickEffect('none')" style="grid-column: span 2;">🚫 Matikan Efek</button>
+        </div>
+
+        <button onclick="closeSettings()" class="close-btn">Tutup</button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

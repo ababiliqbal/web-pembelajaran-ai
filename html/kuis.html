@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Final - AI Master</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/kuis.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-id="quiz">
+
+    <div class="container">
+        <button class="btn-back" onclick="window.location.href='materi.html'">🏠 Menyerah & Kembali</button>
+        
+        <h2 style="text-align: center; color: #FFC107; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">
+            <i class="fas fa-trophy"></i> KUIS FINAL
+        </h2>
+        <p style="text-align: center; margin-bottom: 30px;">Jawab 7 pertanyaan ini untuk membuktikan keahlianmu!</p>
+
+        <div id="resultContainer">
+            <div id="scoreCard" style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                <div id="resultEmoji" class="emoji-anim">🤔</div>
+                <h1 id="resultTitle">...</h1>
+                <div class="score-big"><span id="resultScore">0</span>/100</div>
+                <p id="resultDesc" class="score-text">...</p>
+                
+                <div class="result-actions">
+                    <button onclick="toggleReview()" class="btn-review">
+                        <span id="btnReviewText">📖 Lihat Pembahasan & Jawaban Benar</span>
+                    </button>
+
+                    <button onclick="window.location.href='materi.html'" class="btn-review" style="background: #2196F3;">
+                        🏠 Kembali ke Menu Utama
+                    </button>
+                </div>
+            </div>
+
+            <div id="reviewSection">
+                <h3 style="text-align:center; margin-bottom:20px; color:#555;">📝 Analisis Jawaban Anda</h3>
+                <div id="reviewList">
+                    </div>
+            </div>
+        </div>
+
+        <div id="quizForm">
+            
+            <div class="question-box">
+                <div class="question-text">1. Apa fungsi utama library Pandas? (Materi 1)</div>
+                <label><input type="radio" name="q1" value="pandas"><span class="option-label">Mengolah data tabel (DataFrame)</span></label>
+                <label><input type="radio" name="q1" value="game"><span class="option-label">Membuat Game 3D</span></label>
+                <label><input type="radio" name="q1" value="web"><span class="option-label">Membuat Website</span></label>
+            </div>
+
+            <div class="question-box">
+                <div class="question-text">2. Library apa yang digunakan untuk membuat Grafik? (Materi 2)</div>
+                <label><input type="radio" name="q2" value="pandas"><span class="option-label">Pandas & Numpy</span></label>
+                <label><input type="radio" name="q2" value="visual"><span class="option-label">Matplotlib & Seaborn</span></label>
+                <label><input type="radio" name="q2" value="sklearn"><span class="option-label">Scikit-Learn</span></label>
+            </div>
+
+            <div class="question-box">
+                <div class="question-text">3. Kenapa data harus dibagi menjadi Train dan Test? (Materi 3)</div>
+                <label><input type="radio" name="q3" value="hemat"><span class="option-label">Agar hemat memori komputer</span></label>
+                <label><input type="radio" name="q3" value="overfit"><span class="option-label">Agar AI tidak sekadar menghafal (Overfitting)</span></label>
+                <label><input type="radio" name="q3" value="cepat"><span class="option-label">Agar proses belajar lebih cepat</span></label>
+            </div>
+
+            <div class="question-box">
+                <div class="question-text">4. Apa itu Variabel X dalam AI? (Materi 4)</div>
+                <label><input type="radio" name="q4" value="input"><span class="option-label">Fitur / Data Soal (Input)</span></label>
+                <label><input type="radio" name="q4" value="target"><span class="option-label">Target / Kunci Jawaban (Output)</span></label>
+            </div>
+
+            <div class="question-box">
+                <div class="question-text">5. Apa tujuan dari Regresi Linear? (Materi 5)</div>
+                <label><input type="radio" name="q5" value="garis"><span class="option-label">Mencari garis lurus terbaik yang mewakili data</span></label>
+                <label><input type="radio" name="q5" value="kelompok"><span class="option-label">Mengelompokkan data menjadi grup</span></label>
+            </div>
+
+            <div class="question-box">
+                <div class="question-text">6. Saat evaluasi, data apa yang digunakan untuk menguji AI? (Materi 6)</div>
+                <label><input type="radio" name="q6" value="latih"><span class="option-label">Data Latih (Train)</span></label>
+                <label><input type="radio" name="q6" value="uji"><span class="option-label">Data Uji (Test)</span></label>
+            </div>
+
+            <div class="question-box">
+                <div class="question-text">7. Metric mana yang memberi 'Hukuman Berat' pada kesalahan besar? (Materi 7)</div>
+                <label><input type="radio" name="q7" value="mae"><span class="option-label">MAE (Mean Absolute Error)</span></label>
+                <label><input type="radio" name="q7" value="mse"><span class="option-label">MSE (Mean Squared Error)</span></label>
+            </div>
+
+            <br>
+            <button onclick="submitQuiz()" class="btn-submit">KIRIM JAWABAN 🚀</button>
+        </div>
+
+    </div>
+
+    <div class="nav-container">
+        <div class="nav-menu" id="navMenu">
+            <a href="../index.html" class="nav-item">🏠 Beranda</a>
+            <a href="materi.html" class="nav-item">📚 Menu Materi</a>
+            <div class="nav-item" id="btnSettings">⚙️ Pengaturan</div>
+            <a href="tentang.html" class="nav-item">👥 Tentang</a>
+        </div>
+        <button class="main-btn" id="mainNavBtn">☰</button>
+    </div>
+
+    <div id="settingsModal">
+        <h3>⚙️ Pengaturan</h3>
+        <span class="setting-label">Pilih Tema:</span>
+        <div class="setting-grid">
+            <button class="setting-btn theme-btn" data-theme="light" onclick="setTheme('light')">☀️ Terang</button>
+            <button class="setting-btn theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
+            <button class="setting-btn theme-btn" data-theme="future" onclick="setTheme('future')">🤖 Future</button>
+            <button class="setting-btn theme-btn" data-theme="feminine" onclick="setTheme('feminine')">🌸 Feminim</button>
+        </div>
+        <span class="setting-label">Efek Klik:</span>
+        <div class="setting-grid">
+            <button class="setting-btn effect-btn" data-effect="binary" onclick="setClickEffect('binary')">101 Biner</button>
+            <button class="setting-btn effect-btn" data-effect="geo" onclick="setClickEffect('geo')">🔺 Geometri</button>
+            <button class="setting-btn effect-btn" data-effect="none" onclick="setClickEffect('none')" style="grid-column: span 2;">🚫 Matikan</button>
+        </div>
+        <button onclick="closeSettings()" class="close-btn">Tutup</button>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/kuis.js"></script>
+
+</body>
+</html>

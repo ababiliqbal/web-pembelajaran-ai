@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 1 - Pandas Lab</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-id="1">
+
+    <div class="container">
+        <button class="btn-back" onclick="window.location.href='materi.html'">🏠 Menu Utama</button>
+        
+        <h2>1. Pandas: Penguasa Data 🐼</h2>
+        
+        <div style="background: rgba(76, 175, 80, 0.1); padding: 15px; border-left: 5px solid var(--accent-color); border-radius: 5px; margin-bottom: 20px;">
+            <p style="margin: 0; font-size: 0.95em; line-height: 1.6;">
+                <strong>Kenapa kita butuh Pandas?</strong><br>
+                Bayangkan kamu punya data penjualan toko selama 10 tahun (jutaan baris). Jika pakai Excel biasa, komputer bisa <em>nge-hang</em>! Pandas dibuat khusus oleh ahli AI untuk mengolah data sebanyak itu dalam hitungan detik. Di sini, kita akan belajar cara membuat, membaca, dan menyaring data layaknya profesional.
+            </p>
+        </div>
+
+        <div class="concept-visual">
+            <div class="concept-item">
+                <i class="fas fa-database icon-large" style="color: grey;"></i>
+                <span>Data Mentah</span>
+            </div>
+            <div class="arrow-anim">➡️</div>
+            <div class="concept-item">
+                <i class="fas fa-filter icon-large" style="color: var(--accent-color);"></i>
+                <span>Filter & Proses</span>
+            </div>
+            <div class="arrow-anim">➡️</div>
+            <div class="concept-item">
+                <i class="fas fa-chart-bar icon-large" style="color: orange;"></i>
+                <span>Hasil Analisa</span>
+            </div>
+        </div>
+
+        <hr style="opacity: 0.1; margin: 30px 0;">
+
+        <div class="lab-section">
+            <h3>🧪 Lab 1: Membuat Data Robot</h3>
+            <p>Langkah pertama adalah membuat "wadah" datanya. Di Pandas, tabel disebut <strong>DataFrame</strong>.</p>
+            
+            <div class="code-editor">
+                <div class="code-header">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span>1_buat_data.py</span>
+                </div>
+                <div class="code-body">
+<span class="kwd">import</span> pandas <span class="kwd">as</span> pd
+
+<span class="cmt"># 1. Kita buat data mentah dulu (Dictionary)</span>
+data_robot = {
+    <span class="str">'Nama'</span>: [<span class="str">'Alpha'</span>, <span class="str">'Beta'</span>, <span class="str">'Gamma'</span>, <span class="str">'Omega'</span>],
+    <span class="str">'Baterai'</span>: [80, 45, 100, 15],
+    <span class="str">'Status'</span>: [<span class="str">'Aktif'</span>, <span class="str">'Aktif'</span>, <span class="str">'Siaga'</span>, <span class="str">'Rusak'</span>]
+}
+
+<span class="cmt"># 2. Perintah sakti untuk mengubah jadi Tabel Rapi</span>
+df = pd.DataFrame(data_robot)
+
+<span class="cmt"># 3. Tampilkan hasilnya</span>
+<span class="kwd">print</span>(df)
+                </div>
+                <button class="btn-run" onclick="runSimulation('output1', 'table')">▷ RUN CODE</button>
+            </div>
+
+            <div id="output1" class="console-output" style="display: none;">
+                <div class="loading-spinner">🔄 Memproses Data...</div>
+                <div class="result-content" style="display: none;">
+                    <table class="df-table">
+                        <thead><tr><th></th><th>Nama</th><th>Baterai</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr><th>0</th><td>Alpha</td><td>80</td><td>Aktif</td></tr>
+                            <tr><th>1</th><td>Beta</td><td>45</td><td>Aktif</td></tr>
+                            <tr><th>2</th><td>Gamma</td><td>100</td><td>Siaga</td></tr>
+                            <tr><th>3</th><td>Omega</td><td>15</td><td>Rusak</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="lab-section">
+            <h3>🔍 Lab 2: Cek Kondisi Data</h3>
+            <p>Sebelum dianalisis, kita wajib cek: "Apakah datanya angka semua? Atau ada tulisan?". Gunakan <code>.info()</code> untuk melihat "KTP" dari data tersebut.</p>
+
+            <div class="code-editor">
+                <div class="code-header"><span>2_cek_info.py</span></div>
+                <div class="code-body">
+<span class="kwd">import</span> pandas <span class="kwd">as</span> pd
+
+<span class="cmt"># Persiapan Data</span>
+data = {<span class="str">'Nama'</span>: [<span class="str">'Alpha'</span>, <span class="str">'Beta'</span>], <span class="str">'Baterai'</span>: [80, 45]}
+df = pd.DataFrame(data)
+
+<span class="cmt"># --- KODE UTAMA ---</span>
+<span class="cmt"># .head(n) -> Mengintip n baris pertama saja</span>
+<span class="kwd">print</span>(<span class="str">"--- 2 Data Teratas ---"</span>)
+<span class="kwd">print</span>(df.head(2))
+
+<span class="cmt"># .info() -> Cek tipe data (Apakah Baterai itu angka/tulisan?)</span>
+<span class="kwd">print</span>(<span class="str">"\n--- Informasi Tipe Data ---"</span>)
+<span class="kwd">print</span>(df.info())
+                </div>
+                <button class="btn-run" onclick="runSimulation('output2', 'info')">▷ RUN CODE</button>
+            </div>
+
+            <div id="output2" class="console-output" style="display: none;">
+                <div class="loading-spinner">🔄 Scanning...</div>
+                <div class="result-content" style="display: none;">
+                    <p style="color: #444; font-weight:bold;">--- 2 Data Teratas ---</p>
+                    <table class="df-table" style="width: 50%;">
+                        <thead><tr><th></th><th>Nama</th><th>Baterai</th></tr></thead>
+                        <tbody>
+                            <tr><th>0</th><td>Alpha</td><td>80</td></tr>
+                            <tr><th>1</th><td>Beta</td><td>45</td></tr>
+                        </tbody>
+                    </table>
+                    <br>
+                    <p style="color: #444; font-weight:bold;">--- Informasi Tipe Data ---</p>
+                    <pre style="color: #0d47a1; font-weight: bold; font-size: 0.85em; background: #e8eaf6; padding: 10px; border-radius: 5px;">
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 2 entries, 0 to 1
+Data columns (total 2 columns):
+ #   Column   Non-Null Count  Dtype 
+---  ------   --------------  ----- 
+ 0   Nama     2 non-null      object
+ 1   Baterai  2 non-null      int64 
+dtypes: int64(1), object(1)
+                    </pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="lab-section">
+            <h3>📊 Lab 3: Statistik Instan</h3>
+            <p>Gunakan <code>.describe()</code>. Fungsi ajaib ini langsung menghitung Rata-rata, Nilai Tertinggi, dan Terendah dalam sekali perintah.</p>
+
+            <div class="code-editor">
+                <div class="code-header"><span>3_statistik.py</span></div>
+                <div class="code-body">
+<span class="kwd">import</span> pandas <span class="kwd">as</span> pd
+
+<span class="cmt"># Data Nilai Ujian Robot</span>
+data = {<span class="str">'Nilai'</span>: [80, 45, 100, 15, 90, 85]}
+df = pd.DataFrame(data)
+
+<span class="cmt"># --- KODE UTAMA ---</span>
+<span class="cmt"># Hitung statistik matematika otomatis</span>
+<span class="kwd">print</span>(df.describe())
+                </div>
+                <button class="btn-run" onclick="runSimulation('output3', 'stats')">▷ RUN CODE</button>
+            </div>
+
+            <div id="output3" class="console-output" style="display: none;">
+                <div class="loading-spinner">🔄 Calculating...</div>
+                <div class="result-content" style="display: none;">
+                    <table class="df-table" style="width: 60%;">
+                        <thead><tr><th></th><th>Nilai</th></tr></thead>
+                        <tbody>
+                            <tr><th>count</th><td>6.000000 (Jml Data)</td></tr>
+                            <tr><th>mean</th><td>69.166667 (Rata-rata)</td></tr>
+                            <tr><th>min</th><td>15.000000 (Terendah)</td></tr>
+                            <tr><th>max</th><td>100.000000 (Tertinggi)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="lab-section">
+            <h3>🚀 Lab 4: Filter & Sortir (Tantangan!)</h3>
+            <p><strong>Kasus Nyata:</strong> Bos meminta Anda mencari robot yang "Lulus Seleksi" (Nilai > 70) dan mengurutkannya dari yang paling pintar.</p>
+
+            <div class="code-editor">
+                <div class="code-header"><span>4_filter_sort.py</span></div>
+                <div class="code-body">
+<span class="kwd">import</span> pandas <span class="kwd">as</span> pd
+
+<span class="cmt"># Data Peserta Ujian</span>
+data = {
+    <span class="str">'Nama'</span>: [<span class="str">'Robot A'</span>, <span class="str">'Robot B'</span>, <span class="str">'Robot C'</span>, <span class="str">'Robot D'</span>],
+    <span class="str">'Nilai'</span>: [65, 90, 85, 40]
+}
+df = pd.DataFrame(data)
+
+<span class="cmt"># 1. FILTER: Cari yang nilainya di atas 70</span>
+<span class="cmt"># Bacanya: "Ambil dari df, dimana df kolom Nilai > 70"</span>
+lulus = df[df[<span class="str">'Nilai'</span>] > 70]
+
+<span class="cmt"># 2. SORT: Urutkan dari terbesar (ascending=False)</span>
+juara = lulus.sort_values(by=<span class="str">'Nilai'</span>, ascending=<span class="kwd">False</span>)
+
+<span class="kwd">print</span>(<span class="str">"--- Robot yang Lulus (Ranking) ---"</span>)
+<span class="kwd">print</span>(juara)
+                </div>
+                <button class="btn-run" onclick="runSimulation('output4', 'table')">▷ RUN CODE</button>
+            </div>
+
+            <div id="output4" class="console-output" style="display: none;">
+                <div class="loading-spinner">🔄 Filtering Data...</div>
+                <div class="result-content" style="display: none;">
+                    <p style="color: #444; font-weight:bold;">--- Robot yang Lulus (Ranking) ---</p>
+                    <table class="df-table">
+                        <thead>
+                            <tr><th></th><th>Nama</th><th>Nilai</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background:#d4edda;"><th>1</th><td>Robot B</td><td>90</td></tr>
+                            <tr style="background:#d4edda;"><th>2</th><td>Robot C</td><td>85</td></tr>
+                        </tbody>
+                    </table>
+                    <p style="font-size: 0.8em; color: gray; margin-top: 10px;">*Robot A (65) dan D (40) terhapus otomatis.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="materi-actions">
+            
+            <button class="btn-nav btn-prev" disabled>⛔ Tidak ada</button>
+            
+            <div class="custom-select-wrapper" id="jumpMenu">
+                <div class="custom-select-trigger" onclick="toggleJumpMenu()">
+                    <span>🚀 Lompat ke...</span>
+                    <div class="arrow"></div>
+                </div>
+                <div class="custom-options">
+                    <div class="custom-option" onclick="window.location.href='materi-1.html'">🐼 1. Pandas Dasar</div>
+                    <div class="custom-option" onclick="window.location.href='materi-2.html'">📊 2. Visualisasi</div>
+                    <div class="custom-option" onclick="window.location.href='materi-3.html'">✂️ 3. Split Data</div>
+                    <div class="custom-option" onclick="window.location.href='materi-4.html'">🧠 4. Train Test</div>
+                    <div class="custom-option" onclick="window.location.href='materi-5.html'">📈 5. Regresi Linear</div>
+                    <div class="custom-option" onclick="window.location.href='materi-6.html'">📝 6. Evaluasi Model</div>
+                    <div class="custom-option" onclick="window.location.href='materi-7.html'">📐 7. Metrics Error</div>
+                </div>
+            </div>
+
+            <a href="materi-2.html" class="btn-nav btn-next">Materi 2 ➡️</a>
+        </div>
+
+    <div class="nav-container">
+        <div class="nav-menu" id="navMenu">
+            <a href="../index.html" class="nav-item">🏠 Beranda</a>
+            <a href="materi.html" class="nav-item">📚 Menu Materi</a>
+            <div class="nav-item" id="btnSettings">⚙️ Pengaturan</div>
+            <a href="tentang.html" class="nav-item">👥 Tentang</a>
+        </div>
+        <button class="main-btn" id="mainNavBtn">☰</button>
+    </div>
+
+    <div id="settingsModal">
+        <h3>⚙️ Pengaturan</h3>
+        
+        <span class="setting-label">Pilih Tema:</span>
+        <div class="setting-grid">
+            <button class="setting-btn theme-btn" data-theme="light" onclick="setTheme('light')">☀️ Terang</button>
+            <button class="setting-btn theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
+            <button class="setting-btn theme-btn" data-theme="future" onclick="setTheme('future')">🤖 Future</button>
+            <button class="setting-btn theme-btn" data-theme="feminine" onclick="setTheme('feminine')">🌸 Feminim</button>
+        </div>
+
+        <span class="setting-label">Efek Klik:</span>
+        <div class="setting-grid">
+            <button class="setting-btn effect-btn" data-effect="binary" onclick="setClickEffect('binary')">101 Biner</button>
+            <button class="setting-btn effect-btn" data-effect="geo" onclick="setClickEffect('geo')">🔺 Geometri</button>
+            <button class="setting-btn effect-btn" data-effect="none" onclick="setClickEffect('none')" style="grid-column: span 2;">🚫 Matikan</button>
+        </div>
+
+        <button onclick="closeSettings()" class="close-btn">Tutup</button>
+    </div>
+
+    <script src="../js/script.js"></script>
+
+    <script>
+        function runSimulation(outputId, type) {
+            // Cek apakah fungsi global ada, jika tidak gunakan fallback
+            if(window.runSimulation) {
+                window.runSimulation(outputId, type);
+            } else {
+                const outputDiv = document.getElementById(outputId);
+                outputDiv.style.display = 'block';
+                const spinner = outputDiv.querySelector('.loading-spinner');
+                const content = outputDiv.querySelector('.result-content');
+                
+                if(spinner) spinner.style.display = 'block';
+                if(content) content.style.display = 'none';
+
+                setTimeout(() => {
+                    if(spinner) spinner.style.display = 'none';
+                    if(content) {
+                        content.style.display = 'block';
+                        content.style.animation = 'fadeIn 0.5s';
+                    }
+                }, 1000);
+            }
+        }
+
+        // LOGIKA MENU LOMPAT BARU
+        function toggleJumpMenu() {
+            const menu = document.getElementById('jumpMenu');
+            menu.classList.toggle('open');
+        }
+
+        // Tutup menu jika klik di luar area menu
+        window.addEventListener('click', function(e) {
+            const menu = document.getElementById('jumpMenu');
+            if (!menu.contains(e.target)) {
+                menu.classList.remove('open');
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+/* --- STYLE KHUSUS MATERI 3 (SPLIT DATA) --- */
+
+/* 1. CONTAINER LAB UMUM */
+.lab-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    position: relative;
+    opacity: 0.5; /* Default: Terkunci */
+    pointer-events: none;
+    transition: all 0.5s ease;
+    border-left: 5px solid #ccc;
+}
+
+.lab-card.active {
+    opacity: 1;
+    pointer-events: all;
+    border-left: 5px solid #FF9800; /* Warna Oranye */
+}
+
+/* Tanda Lab Selesai */
+.lab-card.completed {
+    opacity: 1;
+    pointer-events: all;
+    border-left: 5px solid #4CAF50; /* Hijau */
+}
+
+.lab-badge {
+    position: absolute;
+    top: -15px; left: 20px;
+    background: #333; color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+/* 2. INTRO ANALOGY (GAMBAR SEKOLAH) */
+.intro-box {
+    display: flex;
+    align-items: center;
+    background: #FFF3E0;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #FF9800;
+}
+.icon-analogy { margin-right: 20px; }
+.text-analogy { font-size: 0.95em; line-height: 1.5; color: #555; }
+
+/* 3. LAB 1: ANIMASI SPLIT BAR */
+.animation-stage {
+    padding: 20px 0;
+    text-align: center;
+}
+
+.data-bar-container {
+    display: flex;
+    width: 100%;
+    height: 60px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+    background: #eee;
+}
+
+.bar-segment {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    width: 100%;
+}
+
+/* Status Awal */
+#trainSegment { background: #607D8B; width: 100%; }
+#testSegment { background: #FF5722; width: 0%; opacity: 0; }
+
+/* Status Terbelah */
+.split-active #trainSegment { width: 80%; background: #4CAF50; border-radius: 0 10px 10px 0; margin-right: 5px; }
+.split-active #testSegment { width: 20%; opacity: 1; border-radius: 10px 0 0 10px; }
+
+/* Kartu Penjelasan Lab 1 */
+.explanation-cards {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s;
+}
+.card-item {
+    flex: 1;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #eee;
+}
+.card-icon { font-size: 2em; }
+.card-train { border-left: 4px solid #4CAF50; }
+.card-test { border-left: 4px solid #FF5722; }
+
+/* 4. LAB 2: SHUFFLING GRID (BOLA-BOLA) */
+.shuffle-container {
+    text-align: center;
+    margin: 20px 0;
+}
+.dot-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+.dot {
+    width: 100%;
+    padding-top: 100%; /* Aspek rasio 1:1 */
+    background: #ddd;
+    border-radius: 50%;
+    transition: background 0.5s ease, transform 0.5s ease;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+/* Warna Hasil Shuffle */
+.dot.train { background: #4CAF50; box-shadow: 0 2px 5px rgba(76, 175, 80, 0.4); }
+.dot.test { background: #FF5722; transform: scale(0.85); border: 2px solid #fff; box-shadow: 0 2px 5px rgba(255, 87, 34, 0.4); }
+
+.legend { font-size: 0.9em; font-weight: bold; margin-top: 5px; }
+.legend span { margin: 0 10px; }
+
+/* 5. KAMUS KONSEP (DESAIN BARU) */
+.concept-dictionary { margin-top: 50px; }
+.concept-dictionary h3 { text-align: center; margin-bottom: 20px; color: #333; }
+
+.dict-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+    gap: 15px; 
+    justify-content: center; 
+}
+
+.dict-card {
+    background: linear-gradient(145deg, #ffffff, #f9f9f9);
+    padding: 20px 10px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #eee;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.dict-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    border-color: var(--accent-color);
+}
+
+/* State Aktif (Saat diklik) */
+.dict-card.active-card {
+    background: #E3F2FD;
+    border-color: #2196F3;
+    box-shadow: inset 0 0 10px rgba(33, 150, 243, 0.1);
+}
+
+.dict-card i { font-size: 2em; margin-bottom: 5px; }
+.dict-card strong { color: #333; font-size: 1em; }
+.dict-card small { color: #777; font-size: 0.8em; }
+
+/* Kotak Penjelasan */
+.concept-description-box {
+    margin-top: 25px;
+    padding: 20px;
+    background: #333;
+    color: #fff;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1em;
+    line-height: 1.6;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Animasi Teks Muncul */
+.fade-text { animation: fadeIn 0.5s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 6. TOMBOL DAN EDITOR */
+.btn-action { background: var(--text-color); color: white; border: none; padding: 12px 30px; font-size: 1em; border-radius: 50px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: bold; transition: 0.2s; }
+.btn-action:hover { opacity: 0.9; }
+
+.btn-next-step {
+    display: block; width: 100%; padding: 12px;
+    background: var(--accent-color); color: white;
+    border: none; border-radius: 8px; margin-top: 15px;
+    cursor: pointer; font-weight: bold; transition: 0.3s;
+}
+.btn-next-step:hover { filter: brightness(1.1); }
+
+.code-editor { background: #1e1e1e; border-radius: 10px; overflow: hidden; text-align: left; }
+.code-header { background: #252526; padding: 10px 15px; color: #aaa; font-family: monospace; display: flex; justify-content: space-between; align-items: center; }
+.code-body { padding: 15px; color: #d4d4d4; font-family: 'Consolas', monospace; white-space: pre-wrap; font-size: 0.9em; }
+.kwd { color: #569cd6; } .str { color: #ce9178; } .cmt { color: #6a9955; }
+.btn-run-small { background: #4CAF50; color: white; border: none; padding: 5px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.8em; }
+.console-output { background: #f0f0f0; padding: 15px; border-left: 5px solid var(--accent-color); font-family: monospace; color: #333; margin-top: 15px; display: none; }
+.loading-spinner { font-weight: bold; color: var(--accent-color); }

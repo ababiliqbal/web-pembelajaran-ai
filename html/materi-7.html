@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 7 - Metrics Error</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/materi-7.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-id="7">
+
+    <div class="container">
+        <button class="btn-back" onclick="window.location.href='materi.html'">🏠 Menu Utama</button>
+        <h2>7. Metrics: Menghitung Nilai Error 📐</h2>
+        
+        <div style="background: #FFF3E0; padding: 15px; border-left: 5px solid #FF9800; border-radius: 5px; margin-bottom: 20px;">
+            <p style="margin: 0; font-size: 0.95em;">
+                <strong>Bagaimana cara memberi nilai pada AI?</strong><br>
+                Jika AI menebak harga rumah 500jt padahal aslinya 550jt, berarti dia salah (Error) sebesar 50jt.
+                Di materi ini, kita akan belajar rumus matematika untuk mengubah "kesalahan-kesalahan" tersebut menjadi satu <strong>Nilai Raport</strong>.
+            </p>
+        </div>
+
+        <div class="math-glossary">
+            <h4>🧮 Kamus Matematika Singkat</h4>
+            <div class="glossary-grid">
+                <div class="term-card" data-desc="Mengubah angka negatif jadi positif. Contoh: |-5| jadi 5. Karena error tidak boleh negatif.">
+                    <strong>Absolut (|x|)</strong><br>
+                    <small>Buang tanda minus</small>
+                </div>
+                <div class="term-card" data-desc="Angka dikali angka itu sendiri. Contoh: 3² = 9. Ini membuat kesalahan besar jadi SANGAT besar.">
+                    <strong>Kuadrat (x²)</strong><br>
+                    <small>Kali lipat ganda</small>
+                </div>
+                <div class="term-card" data-desc="Kebalikan kuadrat. Untuk mengembalikan angka raksasa menjadi normal kembali.">
+                    <strong>Akar (√x)</strong><br>
+                    <small>Kecilkan lagi</small>
+                </div>
+            </div>
+            <p id="mathDesc" class="math-description">Arahkan mouse ke kotak di atas untuk penjelasan.</p>
+        </div>
+
+        <hr style="opacity: 0.1; margin: 30px 0;">
+
+        <div id="lab1" class="lab-card active">
+            <span class="lab-badge">TAHAP 1: MAE</span>
+            <h3>📏 MAE (Mean Absolute Error)</h3>
+            <p>Ini adalah cara paling santai. Cukup hitung selisihnya, buang minusnya (Absolut), lalu rata-rata. <br>
+            <strong>Logika:</strong> "Rata-rata tebakan saya meleset berapa Rupiah?"</p>
+
+            <div class="error-simulator">
+                <div class="sim-row">
+                    <span>Harga Asli:</span> <strong>500 Juta</strong>
+                </div>
+                <div class="sim-row">
+                    <span>Tebakan AI:</span> 
+                    <input type="range" id="sliderPred" min="400" max="600" value="500" step="10" oninput="updateMAE()">
+                    <strong id="valPred">500 Juta</strong>
+                </div>
+                
+                <div class="visual-bar-container">
+                    <div class="target-line"></div> <div id="predPoint" class="pred-point">🤖</div>
+                    <div id="errorBar" class="error-bar"></div>
+                </div>
+
+                <div class="result-box bg-blue">
+                    Error Absolut = |500 - <span id="textPred">500</span>| = <span id="textRes">0</span> Juta
+                </div>
+            </div>
+
+            <button id="btnFinishLab1" class="btn-next-step" onclick="finishLab1()">Lanjut ke MSE...</button>
+        </div>
+
+        <div id="lab2" class="lab-card">
+            <span class="lab-badge">TAHAP 2: MSE</span>
+            <h3>⚖️ MSE (Mean Squared Error)</h3>
+            <p>MSE itu "Guru Galak". Dia menggunakan <strong>Kuadrat</strong>. <br>
+            Jika error kecil, dia santai. Tapi jika error besar, dia memberi <strong>Hukuman Berat</strong> (Angkanya meledak).</p>
+
+            <div class="comparison-table">
+                <div class="comp-col">
+                    <h4>Error Kecil (2)</h4>
+                    <div class="calc-box">
+                        MAE: |2| = <strong>2</strong><br>
+                        MSE: 2² = <strong>4</strong><br>
+                        <small>Hukuman ringan.</small>
+                    </div>
+                </div>
+                <div class="comp-col">
+                    <h4>Error Besar (10)</h4>
+                    <div class="calc-box warning">
+                        MAE: |10| = <strong>10</strong><br>
+                        MSE: 10² = <strong>100</strong> 😱<br>
+                        <small>Dihukum 10x lipat!</small>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="font-size:0.9em; text-align:center; margin-top:10px;">
+                <strong>Kesimpulan:</strong> Gunakan MSE jika Anda tidak boleh membuat kesalahan fatal sedikitpun (misal: Prediksi obat atau saham).
+            </p>
+
+            <button id="btnFinishLab2" class="btn-next-step" onclick="finishLab2()">Lanjut ke Coding...</button>
+        </div>
+
+        <div id="lab3" class="lab-card">
+            <span class="lab-badge">TAHAP 3: Coding</span>
+            <h3>💻 Menghitung Error dengan Python</h3>
+            <p>Kita tidak menghitung manual. Scikit-learn punya fungsi otomatisnya.</p>
+
+            <div class="code-editor">
+                <div class="code-header">
+                    <span><i class="fab fa-python"></i> metrics.py</span>
+                    <button class="btn-run-small" onclick="runPythonCode('output3')">▷ RUN CODE</button>
+                </div>
+                <div class="code-body">
+<span class="kwd">from</span> sklearn.metrics <span class="kwd">import</span> mean_absolute_error, mean_squared_error
+
+<span class="cmt"># Data Asli vs Prediksi</span>
+y_true = [500, 900, 700]
+y_pred = [510, 880, 710]
+
+<span class="cmt"># 1. Hitung MAE (Rata-rata selisih)</span>
+mae = mean_absolute_error(y_true, y_pred)
+<span class="kwd">print</span>(<span class="str">f"MAE: {mae}"</span>)
+
+<span class="cmt"># 2. Hitung MSE (Kesalahan dikuadratkan)</span>
+mse = mean_squared_error(y_true, y_pred)
+<span class="kwd">print</span>(<span class="str">f"MSE: {mse}"</span>)
+
+<span class="cmt"># 3. Hitung RMSE (Akar dari MSE - Biar angkanya normal lagi)</span>
+rmse = mse ** 0.5
+<span class="kwd">print</span>(<span class="str">f"RMSE: {rmse}"</span>)
+                </div>
+            </div>
+
+            <div id="output3" class="console-output"></div>
+        </div>
+
+        <div id="lab4" class="lab-card" style="border-left: 5px solid #4CAF50;">
+            <span class="lab-badge" style="background:#4CAF50;">TAHAP 4: Raport</span>
+            <h3>🏆 R2 Score (Nilai Raport)</h3>
+            <p>Setelah menghitung error di atas, kita mengubahnya menjadi nilai raport.<br>
+            <strong>0.0 = Jelek Banget</strong> | <strong>1.0 = Sempurna</strong></p>
+            
+            <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; text-align: center; border: 1px solid #4CAF50; margin-top: 15px;">
+                <div style="font-size: 3em; color: #2E7D32; font-weight: bold;">🌟 0.85 🌟</div>
+                <p style="color: #333; font-weight: bold;">"Model Sangat Bagus"</p>
+                <hr>
+                <p style="font-size: 0.9em; text-align: left; color: #555;">
+                    <strong>Kenapa dapat 0.85?</strong><br>
+                    Angka ini dihitung dari seberapa kecil error (MAE/MSE) dibandingkan dengan variasi data aslinya.
+                    <br><br>
+                    Artinya: AI berhasil mempelajari <strong>85% pola</strong> dari data harga rumah. Sisa 15% adalah error wajar.
+                </p>
+            </div>
+
+            <button class="btn-nav btn-next" onclick="openQuiz()" style="background: gold; color: #333; margin-top:20px;">Siap Ujian? Mulai Kuis 🏆</button>
+        </div>
+
+        <div class="materi-actions">
+            <a href="materi-6.html" class="btn-nav btn-prev">⬅️ Materi 6</a>
+            
+            <div class="custom-select-wrapper" id="jumpMenu">
+                <div class="custom-select-trigger" onclick="toggleJumpMenu()">
+                    <span>🚀 Lompat ke...</span>
+                    <div class="arrow"></div>
+                </div>
+                <div class="custom-options">
+                    <div class="custom-option" onclick="window.location.href='materi-1.html'">🐼 1. Pandas Dasar</div>
+                    <div class="custom-option" onclick="window.location.href='materi-2.html'">📊 2. Visualisasi</div>
+                    <div class="custom-option" onclick="window.location.href='materi-3.html'">✂️ 3. Split Data</div>
+                    <div class="custom-option" onclick="window.location.href='materi-4.html'">🧠 4. Train Test</div>
+                    <div class="custom-option" onclick="window.location.href='materi-5.html'">📈 5. Regresi Linear</div>
+                    <div class="custom-option" onclick="window.location.href='materi-6.html'">📝 6. Evaluasi Model</div>
+                    <div class="custom-option" onclick="window.location.href='materi-7.html'">📐 7. Metrics Error</div>
+                </div>
+            </div>
+
+            <button class="btn-nav btn-next" onclick="openQuiz()" style="background: gold; color: #333;">Kuis 🏆</button>
+        </div>
+    </div>
+
+    <div class="nav-container">
+        <div class="nav-menu" id="navMenu">
+            <a href="../index.html" class="nav-item">🏠 Beranda</a>
+            <a href="materi.html" class="nav-item">📚 Menu Materi</a>
+            <div class="nav-item" id="btnSettings">⚙️ Pengaturan</div>
+            <a href="tentang.html" class="nav-item">👥 Tentang</a>
+        </div>
+        <button class="main-btn" id="mainNavBtn">☰</button>
+    </div>
+
+    <div id="settingsModal">
+        <h3>⚙️ Pengaturan</h3>
+        <span class="setting-label">Pilih Tema:</span>
+        <div class="setting-grid">
+            <button class="setting-btn theme-btn" data-theme="light" onclick="setTheme('light')">☀️ Terang</button>
+            <button class="setting-btn theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
+            <button class="setting-btn theme-btn" data-theme="future" onclick="setTheme('future')">🤖 Future</button>
+            <button class="setting-btn theme-btn" data-theme="feminine" onclick="setTheme('feminine')">🌸 Feminim</button>
+        </div>
+        <span class="setting-label">Efek Klik:</span>
+        <div class="setting-grid">
+            <button class="setting-btn effect-btn" data-effect="binary" onclick="setClickEffect('binary')">101 Biner</button>
+            <button class="setting-btn effect-btn" data-effect="geo" onclick="setClickEffect('geo')">🔺 Geometri</button>
+            <button class="setting-btn effect-btn" data-effect="none" onclick="setClickEffect('none')" style="grid-column: span 2;">🚫 Matikan</button>
+        </div>
+        <button onclick="closeSettings()" class="close-btn">Tutup</button>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/materi-7.js"></script>
+
+</body>
+</html>

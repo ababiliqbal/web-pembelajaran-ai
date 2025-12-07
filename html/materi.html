@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Materi</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-id="hub"> <div class="container">
+        <h1 style="text-align: center;">Pusat Pembelajaran AI</h1>
+        
+        <div style="text-align: right; font-size: 0.9em; margin-bottom: 5px;" id="progressText">0 dari 7 Selesai</div>
+        <div class="progress-container"><div class="progress-fill" id="progressBar"></div></div>
+
+        <div class="materi-grid">
+            <div class="materi-card" id="card-1" onclick="window.location.href='materi-1.html'">
+                <span class="card-icon">🐼</span><div class="card-title">1. Pandas Dasar</div><div class="card-status">Belum Dibaca</div>
+            </div>
+            <div class="materi-card" id="card-2" onclick="window.location.href='materi-2.html'">
+                <span class="card-icon">📊</span><div class="card-title">2. Visualisasi</div><div class="card-status">Belum Dibaca</div>
+            </div>
+            <div class="materi-card" id="card-3" onclick="window.location.href='materi-3.html'">
+                <span class="card-icon">✂️</span><div class="card-title">3. Split Data</div><div class="card-status">Belum Dibaca</div>
+            </div>
+            <div class="materi-card" id="card-4" onclick="window.location.href='materi-4.html'">
+                <span class="card-icon">🧠</span><div class="card-title">4. Train Test</div><div class="card-status">Belum Dibaca</div>
+            </div>
+            <div class="materi-card" id="card-5" onclick="window.location.href='materi-5.html'">
+                <span class="card-icon">📈</span><div class="card-title">5. Regresi</div><div class="card-status">Belum Dibaca</div>
+            </div>
+            <div class="materi-card" id="card-6" onclick="window.location.href='materi-6.html'">
+                <span class="card-icon">📝</span><div class="card-title">6. Evaluasi</div><div class="card-status">Belum Dibaca</div>
+            </div>
+            <div class="materi-card" id="card-7" onclick="window.location.href='materi-7.html'">
+                <span class="card-icon">📐</span><div class="card-title">7. Metrics</div><div class="card-status">Belum Dibaca</div>
+            </div>
+            <div class="materi-card locked" id="card-quiz">
+                <span class="card-icon">🏆</span><div class="card-title">Kuis Final</div><div class="card-status">Terkunci 🔒</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-container">
+        <div class="nav-menu" id="navMenu">
+            <a href="../index.html" class="nav-item">🏠 Beranda</a>
+            <div class="nav-item" id="btnSettings">⚙️ Pengaturan</div>
+            <a href="tentang.html" class="nav-item">👥 Tentang</a>
+        </div>
+        <button class="main-btn" id="mainNavBtn">☰</button>
+    </div>
+
+    <div id="settingsModal">
+    <h3>⚙️ Pengaturan</h3>
+    
+    <span class="setting-label">Pilih Tema Tampilan:</span>
+    <div class="setting-grid">
+        <button class="setting-btn theme-btn" data-theme="light" onclick="setTheme('light')">☀️ Terang</button>
+        <button class="setting-btn theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
+        <button class="setting-btn theme-btn" data-theme="future" onclick="setTheme('future')">🤖 Future</button>
+        <button class="setting-btn theme-btn" data-theme="feminine" onclick="setTheme('feminine')">🌸 Feminim</button>
+    </div>
+
+    <span class="setting-label">Efek Klik Mouse:</span>
+    <div class="setting-grid">
+        <button class="setting-btn effect-btn" data-effect="binary" onclick="setClickEffect('binary')">101 Biner</button>
+        <button class="setting-btn effect-btn" data-effect="geo" onclick="setClickEffect('geo')">🔺 Geometri</button>
+        <button class="setting-btn effect-btn" data-effect="none" onclick="setClickEffect('none')" style="grid-column: span 2;">🚫 Matikan Efek</button>
+    </div>
+
+    <button onclick="closeSettings()" class="close-btn">Tutup Pengaturan</button>
+</div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

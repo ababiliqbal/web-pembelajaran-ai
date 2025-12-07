@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 3 - Split Data</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/materi-3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-id="3">
+
+    <div class="container">
+        <button class="btn-back" onclick="window.location.href='materi.html'">🏠 Menu Utama</button>
+        <h2>3. Split Data: Jangan Menghafal! ✂️</h2>
+        
+        <div class="intro-box">
+            <div class="icon-analogy">
+                <i class="fas fa-school" style="font-size: 3em; color: #FF9800;"></i>
+            </div>
+            <div class="text-analogy">
+                <p><strong>Kenapa data harus dibagi?</strong><br>
+                Bayangkan kamu mau Ujian Nasional. Guru memberimu <strong>100 Soal</strong>.<br>
+                Jika kamu memakai 100 soal itu untuk latihan dan juga untuk ujian, kamu pasti dapat nilai 100 karena kamu sudah <strong>MENGHAFAL</strong> jawabannya.<br>
+                Tapi, apakah kamu benar-benar pintar? Belum tentu. AI juga begitu!</p>
+            </div>
+        </div>
+
+        <hr style="opacity: 0.1; margin: 30px 0;">
+
+        <div id="lab1" class="lab-card active">
+            <span class="lab-badge">TAHAP 1: Konsep</span>
+            <h3>✂️ Simulasi Pemotongan Data</h3>
+            <p>Aturan mainnya: Sebagian besar data untuk <strong>Belajar (Train)</strong>, sisanya disembunyikan untuk <strong>Ujian (Test)</strong>.</p>
+
+            <div class="animation-stage">
+                <div id="barContainer" class="data-bar-container">
+                    <div id="trainSegment" class="bar-segment"><span id="labelTrain">TOTAL DATA (100%)</span></div>
+                    <div id="testSegment" class="bar-segment"><span id="labelTest"></span></div>
+                </div>
+
+                <div id="explanationCards" class="explanation-cards">
+                    <div class="card-item card-train">
+                        <div class="card-icon">📚</div>
+                        <div>
+                            <strong>Data Train (80%)</strong><br>
+                            Buku Pelajaran. AI boleh melihat kunci jawabannya untuk belajar pola.
+                        </div>
+                    </div>
+                    <div class="card-item card-test">
+                        <div class="card-icon">📝</div>
+                        <div>
+                            <strong>Data Test (20%)</strong><br>
+                            Soal Ujian Rahasia. AI dilarang melihat ini saat belajar.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btnSplit" class="btn-action" onclick="triggerSplit()">✂️ Potong Data Sekarang</button>
+            <button id="btnFinishLab1" class="btn-next-step" onclick="finishLab1()" style="display:none;">Lanjut ke Pengacakan...</button>
+        </div>
+
+        <div id="lab2" class="lab-card">
+            <span class="lab-badge">TAHAP 2: Randomisasi</span>
+            <h3>🎲 Mengapa Harus Diacak?</h3>
+            <p>Data seringkali urut. Jika kita potong langsung, Data Train mungkin hanya berisi data lama, dan Data Test berisi data baru. <strong>AI akan gagal paham pola terbaru!</strong> Solusinya: Koco (Shuffle) dulu agar sebaran datanya merata (pasti 80% Hijau : 20% Merah).</p>
+
+            <div class="shuffle-container">
+                <div id="gridContainer" class="dot-grid">
+                    </div>
+                <div class="legend">
+                    <span style="color:#4CAF50">● Train (80%)</span>
+                    <span style="color:#FF5722">● Test (20%)</span>
+                </div>
+            </div>
+
+            <button id="btnShuffle" class="btn-action" style="background: #9C27B0;" onclick="runShuffleAnimation()">🎲 Acak & Bagi Data</button>
+            
+            <button id="btnFinishLab2" class="btn-next-step" onclick="finishLab2()" style="display:none;">Lanjut ke Coding...</button>
+        </div>
+
+        <div id="lab3" class="lab-card">
+            <span class="lab-badge">TAHAP 3: Coding</span>
+            <h3>💻 Penerapan di Python</h3>
+            <p>Kita menggunakan fungsi sakti <code>train_test_split</code> dari library Scikit-Learn.</p>
+
+            <div class="code-editor">
+                <div class="code-header">
+                    <span><i class="fab fa-python"></i> split_data.py</span>
+                    <button class="btn-run-small" onclick="runPythonSplit('output3')">▷ RUN CODE</button>
+                </div>
+                <div class="code-body">
+<span class="kwd">from</span> sklearn.model_selection <span class="kwd">import</span> train_test_split
+<span class="kwd">import</span> pandas <span class="kwd">as</span> pd
+
+<span class="cmt"># Anggap kita punya 100 data siswa</span>
+df = pd.DataFrame({<span class="str">'Nilai'</span>: range(100)})
+
+<span class="cmt"># --- PERINTAH PEMBAGI ---</span>
+<span class="cmt"># test_size=0.2  -> Ambil 20% untuk Ujian</span>
+<span class="cmt"># random_state=42 -> Kunci pengacakan biar hasil tetap</span>
+X_train, X_test = train_test_split(df, test_size=0.2, random_state=42)
+
+<span class="kwd">print</span>(<span class="str">f"Jumlah Data Latih : {len(X_train)}"</span>)
+<span class="kwd">print</span>(<span class="str">f"Jumlah Data Uji   : {len(X_test)}"</span>)
+                </div>
+            </div>
+
+            <div id="output3" class="console-output"></div>
+        </div>
+
+        <div class="concept-dictionary">
+            <h3>📖 Kamus Istilah (Klik Kartu)</h3>
+            
+            <div class="dict-grid">
+                <div class="dict-card" onclick="showConcept('overfit', this)">
+                    <i class="fas fa-brain" style="color: #E91E63;"></i>
+                    <strong>Overfitting</strong>
+                    <small>Terlalu Menghafal</small>
+                </div>
+                <div class="dict-card" onclick="showConcept('underfit', this)">
+                    <i class="fas fa-bed" style="color: #9C27B0;"></i>
+                    <strong>Underfitting</strong>
+                    <small>Malas Belajar</small>
+                </div>
+                <div class="dict-card" onclick="showConcept('random', this)">
+                    <i class="fas fa-key" style="color: #FFC107;"></i>
+                    <strong>random_state</strong>
+                    <small>Kunci Pengacakan</small>
+                </div>
+                <div class="dict-card" onclick="showConcept('ratio', this)">
+                    <i class="fas fa-balance-scale" style="color: #2196F3;"></i>
+                    <strong>Test Size</strong>
+                    <small>Ukuran Ujian</small>
+                </div>
+                <div class="dict-card" onclick="showConcept('leak', this)">
+                    <i class="fas fa-mask" style="color: #333;"></i>
+                    <strong>Data Leakage</strong>
+                    <small>Bocoran Soal</small>
+                </div>
+                <div class="dict-card" onclick="showConcept('shuffle', this)">
+                    <i class="fas fa-random" style="color: #4CAF50;"></i>
+                    <strong>Shuffle</strong>
+                    <small>Kocok Data</small>
+                </div>
+            </div>
+
+            <div id="conceptDesc" class="concept-description-box">
+                👆 Klik salah satu kartu di atas untuk melihat penjelasannya di sini.
+            </div>
+        </div>
+
+        <div class="materi-actions">
+            <a href="materi-2.html" class="btn-nav btn-prev">⬅️ Materi 2</a>
+            
+            <div class="custom-select-wrapper" id="jumpMenu">
+                <div class="custom-select-trigger" onclick="toggleJumpMenu()">
+                    <span>🚀 Lompat ke...</span>
+                    <div class="arrow"></div>
+                </div>
+                <div class="custom-options">
+                    <div class="custom-option" onclick="window.location.href='materi-1.html'">🐼 1. Pandas Dasar</div>
+                    <div class="custom-option" onclick="window.location.href='materi-2.html'">📊 2. Visualisasi</div>
+                    <div class="custom-option" onclick="window.location.href='materi-3.html'">✂️ 3. Split Data</div>
+                    <div class="custom-option" onclick="window.location.href='materi-4.html'">🧠 4. Train Test</div>
+                    <div class="custom-option" onclick="window.location.href='materi-5.html'">📈 5. Regresi Linear</div>
+                    <div class="custom-option" onclick="window.location.href='materi-6.html'">📝 6. Evaluasi Model</div>
+                    <div class="custom-option" onclick="window.location.href='materi-7.html'">📐 7. Metrics Error</div>
+                </div>
+            </div>
+
+            <a href="materi-4.html" class="btn-nav btn-next">Materi 4 ➡️</a>
+        </div>
+    </div>
+
+    <div class="nav-container">
+        <div class="nav-menu" id="navMenu">
+            <a href="../index.html" class="nav-item">🏠 Beranda</a>
+            <a href="materi.html" class="nav-item">📚 Menu Materi</a>
+            <div class="nav-item" id="btnSettings">⚙️ Pengaturan</div>
+            <a href="tentang.html" class="nav-item">👥 Tentang</a>
+        </div>
+        <button class="main-btn" id="mainNavBtn">☰</button>
+    </div>
+
+    <div id="settingsModal">
+        <h3>⚙️ Pengaturan</h3>
+        <span class="setting-label">Pilih Tema:</span>
+        <div class="setting-grid">
+            <button class="setting-btn theme-btn" data-theme="light" onclick="setTheme('light')">☀️ Terang</button>
+            <button class="setting-btn theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
+            <button class="setting-btn theme-btn" data-theme="future" onclick="setTheme('future')">🤖 Future</button>
+            <button class="setting-btn theme-btn" data-theme="feminine" onclick="setTheme('feminine')">🌸 Feminim</button>
+        </div>
+        <span class="setting-label">Efek Klik:</span>
+        <div class="setting-grid">
+            <button class="setting-btn effect-btn" data-effect="binary" onclick="setClickEffect('binary')">101 Biner</button>
+            <button class="setting-btn effect-btn" data-effect="geo" onclick="setClickEffect('geo')">🔺 Geometri</button>
+            <button class="setting-btn effect-btn" data-effect="none" onclick="setClickEffect('none')" style="grid-column: span 2;">🚫 Matikan</button>
+        </div>
+        <button onclick="closeSettings()" class="close-btn">Tutup</button>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/materi-3.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+/* --- STYLE KHUSUS KUIS --- */
+
+/* Container Soal (Form Kuis) */
+.question-box {
+    background: #f9f9f9;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 5px solid #ccc;
+    transition: all 0.3s;
+}
+
+.question-box:hover {
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-left-color: var(--accent-color);
+}
+
+.question-text {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Pilihan Jawaban */
+.option-label {
+    display: block;
+    padding: 10px 15px;
+    margin: 5px 0;
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.option-label:hover { background: #e3f2fd; border-color: #2196F3; }
+
+input[type="radio"] { display: none; }
+input[type="radio"]:checked + .option-label {
+    background: #2196F3; color: white; border-color: #2196F3; font-weight: bold; transform: translateX(5px);
+}
+
+/* TOMBOL SUBMIT */
+.btn-submit {
+    width: 100%; padding: 15px;
+    background: linear-gradient(45deg, #4CAF50, #81C784);
+    color: white; border: none; border-radius: 50px;
+    font-size: 1.2em; font-weight: bold; cursor: pointer;
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3); transition: transform 0.2s;
+}
+.btn-submit:hover { transform: scale(1.02); }
+
+/* --- HASIL KUIS (RESULT BOX) --- */
+#resultContainer {
+    text-align: center;
+    padding: 40px 20px;
+    display: none;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.score-big { font-size: 4em; font-weight: 800; color: #333; margin: 10px 0; }
+.score-text { font-size: 1.2em; color: #666; margin-bottom: 30px; }
+.emoji-anim { font-size: 5em; display: inline-block; margin-bottom: 20px; }
+
+/* Animasi */
+.anim-win { animation: wobble 1s infinite; }
+.anim-sad { animation: slideDownFade 1s; }
+@keyframes popIn { from{transform:scale(0.8); opacity:0;} to{transform:scale(1); opacity:1;} }
+@keyframes wobble { 0%,100%{transform:rotate(0deg);} 25%{transform:rotate(-10deg);} 75%{transform:rotate(10deg);} }
+@keyframes slideDownFade { from{transform:translateY(-20px); opacity:0;} to{transform:translateY(0); opacity:1;} }
+
+/* Confetti */
+.confetti {
+    position: fixed; width: 10px; height: 10px; background-color: #f00;
+    animation: fall linear forwards; z-index: 9999;
+}
+@keyframes fall { to { transform: translateY(100vh) rotate(720deg); } }
+
+/* =========================================
+   STYLE BARU: PEMBAHASAN / REVIEW
+   ========================================= */
+
+/* Container Pembahasan */
+#reviewSection {
+    margin-top: 30px;
+    text-align: left;
+    display: none; /* Hidden awal */
+}
+
+/* Kartu Review Per Soal */
+.review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    animation: fadeIn 0.5s;
+}
+
+/* Jika Jawaban Benar (Border Hijau) */
+.review-card.correct {
+    border-left: 6px solid #4CAF50;
+    background: #F1F8E9;
+}
+
+/* Jika Jawaban Salah (Border Merah) */
+.review-card.wrong {
+    border-left: 6px solid #F44336;
+    background: #FFEBEE;
+}
+
+.review-question {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* Label Jawaban User & Kunci */
+.answer-status {
+    font-size: 0.9em;
+    margin-bottom: 5px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.status-correct { color: #2E7D32; background: #C8E6C9; }
+.status-wrong { color: #C62828; background: #FFCDD2; }
+
+/* Kotak Penjelasan */
+.explanation-box {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+
+/* Warna Penjelasan Hijau (Jika Benar) */
+.correct .explanation-box {
+    background: rgba(76, 175, 80, 0.1);
+    color: #2E7D32;
+    border: 1px solid #A5D6A7;
+}
+
+/* Warna Penjelasan Merah (Jika Salah) */
+.wrong .explanation-box {
+    background: rgba(244, 67, 54, 0.1);
+    color: #B71C1C;
+    border: 1px solid #EF9A9A;
+}
+
+/* Tombol Aksi di Hasil */
+.result-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-review {
+    background: #FF9800;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1em;
+    transition: 0.2s;
+}
+.btn-review:hover { background: #F57C00; transform: scale(1.05); }
+
+@keyframes fadeIn { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang AI Master</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tentang.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <button class="btn-back" onclick="window.location.href='../index.html'">🏠 Kembali ke Beranda</button>
+
+        <div class="about-header fade-in-up">
+            <h1>Tentang <span style="color:var(--accent-color)">AI Master</span></h1>
+            <p>Platform pembelajaran interaktif untuk memahami dasar-dasar Kecerdasan Buatan.</p>
+        </div>
+
+        <div class="mission-box fade-in-up">
+            <div class="mission-item">
+                <i class="fas fa-lightbulb mission-icon"></i>
+                <h3>Mudah</h3>
+                <p>Materi disajikan dengan bahasa sederhana tanpa rumus rumit.</p>
+            </div>
+            <div class="mission-item">
+                <i class="fas fa-gamepad mission-icon"></i>
+                <h3>Interaktif</h3>
+                <p>Belajar sambil bermain dengan simulasi data langsung.</p>
+            </div>
+            <div class="mission-item">
+                <i class="fas fa-eye mission-icon"></i>
+                <h3>Visual</h3>
+                <p>Melihat bagaimana data diproses, bukan sekadar membaca.</p>
+            </div>
+        </div>
+
+        <div class="team-section">
+            <h2>Tim Pengembang</h2>
+            <div class="team-grid">
+                
+                <div class="member-card fade-in-up">
+                    <div class="member-avatar"><i class="fas fa-user"></i></div>
+                    <div class="member-name">Nida Auliya</div>
+                    <div class="member-nim">2405090004</div>
+                    <div class="member-role">Team Member</div>
+                </div>
+
+                <div class="member-card fade-in-up">
+                    <div class="member-avatar"><i class="fas fa-user-tie"></i></div>
+                    <div class="member-name">Julian Putra D.</div>
+                    <div class="member-nim">2405090023</div>
+                    <div class="member-role">Team Member</div>
+                </div>
+
+                <div class="member-card fade-in-up">
+                    <div class="member-avatar"><i class="fas fa-user-ninja"></i></div>
+                    <div class="member-name">M. Iqbal Ababil</div>
+                    <div class="member-nim">2405090027</div>
+                    <div class="member-role">Team Member</div>
+                </div>
+
+                <div class="member-card fade-in-up">
+                    <div class="member-avatar"><i class="fas fa-user-astronaut"></i></div>
+                    <div class="member-name">Aisya Febby I. D.</div>
+                    <div class="member-nim">2405090030</div>
+                    <div class="member-role">Team Member</div>
+                </div>
+
+                <div class="member-card fade-in-up">
+                    <div class="member-avatar"><i class="fas fa-user-graduate"></i></div>
+                    <div class="member-name">Arina Azka Amalia</div>
+                    <div class="member-nim">24050090034</div>
+                    <div class="member-role">Team Member</div>
+                </div>
+
+                <div class="member-card fade-in-up">
+                    <div class="member-avatar"><i class="fas fa-user-secret"></i></div>
+                    <div class="member-name">Seno Adji</div>
+                    <div class="member-nim">2405090042</div>
+                    <div class="member-role">Team Member</div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="tech-stack fade-in-up" style="animation-delay: 0.8s;">
+            <h3>🛠️ Teknologi yang Digunakan</h3>
+            <div class="tech-badges">
+                <div class="badge html"><i class="fab fa-html5"></i> HTML5</div>
+                <div class="badge css"><i class="fab fa-css3-alt"></i> CSS3 (Flex/Grid)</div>
+                <div class="badge js"><i class="fab fa-js"></i> JavaScript (Vanilla)</div>
+                <div class="badge ai"><i class="fas fa-brain"></i> Scikit-Learn Concept</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="nav-container">
+        <div class="nav-menu" id="navMenu">
+            <a href="../index.html" class="nav-item">🏠 Beranda</a>
+            <a href="materi.html" class="nav-item">📚 Menu Materi</a>
+            <div class="nav-item" id="btnSettings">⚙️ Pengaturan</div>
+            <a href="tentang.html" class="nav-item" style="background:var(--accent-color); color:white;">👥 Tentang</a>
+        </div>
+        <button class="main-btn" id="mainNavBtn">☰</button>
+    </div>
+
+    <div id="settingsModal">
+        <h3>⚙️ Pengaturan</h3>
+        <span class="setting-label">Pilih Tema:</span>
+        <div class="setting-grid">
+            <button class="setting-btn theme-btn" data-theme="light" onclick="setTheme('light')">☀️ Terang</button>
+            <button class="setting-btn theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
+            <button class="setting-btn theme-btn" data-theme="future" onclick="setTheme('future')">🤖 Future</button>
+            <button class="setting-btn theme-btn" data-theme="feminine" onclick="setTheme('feminine')">🌸 Feminim</button>
+        </div>
+        <span class="setting-label">Efek Klik:</span>
+        <div class="setting-grid">
+            <button class="setting-btn effect-btn" data-effect="binary" onclick="setClickEffect('binary')">101 Biner</button>
+            <button class="setting-btn effect-btn" data-effect="geo" onclick="setClickEffect('geo')">🔺 Geometri</button>
+            <button class="setting-btn effect-btn" data-effect="none" onclick="setClickEffect('none')" style="grid-column: span 2;">🚫 Matikan</button>
+        </div>
+        <button onclick="closeSettings()" class="close-btn">Tutup</button>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

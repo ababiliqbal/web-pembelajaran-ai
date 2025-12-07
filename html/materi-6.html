@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 6 - Evaluasi Model</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/materi-6.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-id="6">
+
+    <div class="container">
+        <button class="btn-back" onclick="window.location.href='materi.html'">🏠 Menu Utama</button>
+        <h2>6. Evaluasi Model: Raport AI 📝</h2>
+        
+        <div style="background: #e1f5fe; padding: 20px; border-left: 5px solid #03a9f4; border-radius: 5px; margin-bottom: 20px;">
+            <p style="margin: 0; font-size: 0.95em;">
+                <strong>Saatnya Ujian!</strong><br>
+                Setelah AI belajar (Training), kita tidak boleh langsung percaya. Kita harus mengujinya menggunakan <strong>Data Test</strong> yang tadi kita simpan.
+                <br><br>
+                Prinsipnya sederhana: Bandingkan <strong>Tebakan AI</strong> vs <strong>Kunci Jawaban Asli</strong>. Semakin dekat, semakin pintar AI-nya.
+            </p>
+        </div>
+
+        <div class="glossary-box">
+            <h4>📖 Kamus Istilah (Arahkan Mouse)</h4>
+            <div class="glossary-items">
+                <span class="term" data-tooltip="Jawaban asli/nyata yang benar (Fakta).">Ground Truth (y_test)</span>
+                <span class="term" data-tooltip="Hasil ramalan yang dikeluarkan oleh AI.">Prediction (y_pred)</span>
+                <span class="term" data-tooltip="Selisih antara Tebakan AI dengan Jawaban Asli.">Residual / Error</span>
+                <span class="term" data-tooltip="Data yang belum pernah dilihat AI sebelumnya.">Unseen Data</span>
+            </div>
+        </div>
+
+        <hr style="opacity: 0.1; margin: 30px 0;">
+
+        <div id="lab1" class="lab-card active">
+            <span class="lab-badge">TAHAP 1: Konsep Penilaian</span>
+            <h3>🧑‍🏫 Game: Jadi Guru Koreksi</h3>
+            <p>Di bawah ini ada 3 data rumah. Tugasmu adalah menilai apakah tebakan AI <strong>"Cukup Bagus"</strong> (selisih < 50jt) atau <strong>"Ngawur"</strong>.</p>
+
+            <div class="grading-table">
+                <div class="g-row header">
+                    <div>Data Rumah</div>
+                    <div>Harga Asli (y_test)</div>
+                    <div>Tebakan AI (y_pred)</div>
+                    <div>Aksi</div>
+                </div>
+                
+                <div class="g-row">
+                    <div>Rumah A</div>
+                    <div>500 Juta</div>
+                    <div style="color:green; font-weight:bold;">510 Juta</div>
+                    <div id="action1">
+                        <button class="btn-grade pass" onclick="gradeItem(1, true)">✅ Lulus</button>
+                        <button class="btn-grade fail" onclick="gradeItem(1, false)">❌ Gagal</button>
+                    </div>
+                </div>
+
+                <div class="g-row">
+                    <div>Rumah B</div>
+                    <div>900 Juta</div>
+                    <div style="color:red; font-weight:bold;">200 Juta</div>
+                    <div id="action2">
+                        <button class="btn-grade pass" onclick="gradeItem(2, true)">✅ Lulus</button>
+                        <button class="btn-grade fail" onclick="gradeItem(2, false)">❌ Gagal</button>
+                    </div>
+                </div>
+
+                <div class="g-row">
+                    <div>Rumah C</div>
+                    <div>750 Juta</div>
+                    <div style="color:green; font-weight:bold;">740 Juta</div>
+                    <div id="action3">
+                        <button class="btn-grade pass" onclick="gradeItem(3, true)">✅ Lulus</button>
+                        <button class="btn-grade fail" onclick="gradeItem(3, false)">❌ Gagal</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="scoreBoard" class="score-box" style="display:none;">
+                Skor Anda: <span id="userScore">0</span>/3
+            </div>
+            
+            <button id="btnFinishLab1" class="btn-next-step" onclick="finishLab1()" disabled>Selesaikan Koreksi Dulu...</button>
+        </div>
+
+        <div id="lab2" class="lab-card">
+            <span class="lab-badge">TAHAP 2: Masalah Model</span>
+            <h3>⚖️ Overfitting vs Underfitting</h3>
+            <p>Model AI itu seperti murid. Ada yang malas belajar, ada yang terlalu menghafal.</p>
+            
+            <div class="fit-visualizer">
+                <canvas id="canvasFit"></canvas>
+                <div class="fit-controls">
+                    <button onclick="setFitType('under')" class="btn-fit">😴 Underfitting</button>
+                    <button onclick="setFitType('good')" class="btn-fit active">😎 Good Fit</button>
+                    <button onclick="setFitType('over')" class="btn-fit">🤓 Overfitting</button>
+                </div>
+                <div id="fitDesc" class="fit-description">
+                    <strong>Good Fit:</strong> Garis mengikuti pola umum data. Tidak sempurna, tapi masuk akal untuk data baru.
+                </div>
+            </div>
+
+            <button id="btnFinishLab2" class="btn-next-step" onclick="finishLab2()">Lanjut ke Koding...</button>
+        </div>
+
+        <div id="lab3" class="lab-card">
+            <span class="lab-badge">TAHAP 3: Coding</span>
+            <h3>💻 Kode Python: Melakukan Prediksi</h3>
+            <p>Setelah model dilatih (<code>.fit</code>), langkah selanjutnya adalah menyuruhnya mengerjakan soal ujian (<code>.predict</code>) dan mencocokkan jawabannya.</p>
+
+            <div class="code-editor">
+                <div class="code-header">
+                    <span><i class="fab fa-python"></i> evaluasi.py</span>
+                    <button class="btn-run-small" onclick="runPythonCode('output3')">▷ RUN CODE</button>
+                </div>
+                <div class="code-body">
+<span class="kwd">from</span> sklearn.linear_model <span class="kwd">import</span> LinearRegression
+
+<span class="cmt"># 1. Anggap model sudah dilatih (fit)</span>
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+<span class="cmt"># 2. UJIAN: Suruh model memprediksi data Test (X_test)</span>
+<span class="cmt"># Hasil tebakannya kita simpan di variabel 'y_pred'</span>
+y_pred = model.predict(X_test)
+
+<span class="cmt"># 3. Bandingkan Tebakan (y_pred) vs Kunci Jawaban (y_test)</span>
+<span class="kwd">print</span>(<span class="str">"--- Hasil Ujian ---"</span>)
+<span class="kwd">for</span> i <span class="kwd">in</span> <span class="kwd">range</span>(<span class="kwd">len</span>(y_test)):
+    asli = y_test.iloc[i]
+    tebakan = y_pred[i]
+    <span class="kwd">print</span>(<span class="str">f"Asli: {asli} | Tebakan: {int(tebakan)}"</span>)
+                </div>
+            </div>
+
+            <div id="output3" class="console-output"></div>
+        </div>
+
+        <div class="materi-actions">
+            <a href="materi-5.html" class="btn-nav btn-prev">⬅️ Materi 5</a>
+            
+            <div class="custom-select-wrapper" id="jumpMenu">
+                <div class="custom-select-trigger" onclick="toggleJumpMenu()">
+                    <span>🚀 Lompat ke...</span>
+                    <div class="arrow"></div>
+                </div>
+                <div class="custom-options">
+                    <div class="custom-option" onclick="window.location.href='materi-1.html'">🐼 1. Pandas Dasar</div>
+                    <div class="custom-option" onclick="window.location.href='materi-2.html'">📊 2. Visualisasi</div>
+                    <div class="custom-option" onclick="window.location.href='materi-3.html'">✂️ 3. Split Data</div>
+                    <div class="custom-option" onclick="window.location.href='materi-4.html'">🧠 4. Train Test</div>
+                    <div class="custom-option" onclick="window.location.href='materi-5.html'">📈 5. Regresi Linear</div>
+                    <div class="custom-option" onclick="window.location.href='materi-6.html'">📝 6. Evaluasi Model</div>
+                    <div class="custom-option" onclick="window.location.href='materi-7.html'">📐 7. Metrics Error</div>
+                </div>
+            </div>
+
+            <a href="materi-7.html" class="btn-nav btn-next">Materi 7 ➡️</a>
+        </div>
+    </div>
+
+    <div class="nav-container">
+        <div class="nav-menu" id="navMenu">
+            <a href="../index.html" class="nav-item">🏠 Beranda</a>
+            <a href="materi.html" class="nav-item">📚 Menu Materi</a>
+            <div class="nav-item" id="btnSettings">⚙️ Pengaturan</div>
+            <a href="tentang.html" class="nav-item">👥 Tentang</a>
+        </div>
+        <button class="main-btn" id="mainNavBtn">☰</button>
+    </div>
+
+    <div id="settingsModal">
+        <h3>⚙️ Pengaturan</h3>
+        <span class="setting-label">Pilih Tema:</span>
+        <div class="setting-grid">
+            <button class="setting-btn theme-btn" data-theme="light" onclick="setTheme('light')">☀️ Terang</button>
+            <button class="setting-btn theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
+            <button class="setting-btn theme-btn" data-theme="future" onclick="setTheme('future')">🤖 Future</button>
+            <button class="setting-btn theme-btn" data-theme="feminine" onclick="setTheme('feminine')">🌸 Feminim</button>
+        </div>
+        <span class="setting-label">Efek Klik:</span>
+        <div class="setting-grid">
+            <button class="setting-btn effect-btn" data-effect="binary" onclick="setClickEffect('binary')">101 Biner</button>
+            <button class="setting-btn effect-btn" data-effect="geo" onclick="setClickEffect('geo')">🔺 Geometri</button>
+            <button class="setting-btn effect-btn" data-effect="none" onclick="setClickEffect('none')" style="grid-column: span 2;">🚫 Matikan</button>
+        </div>
+        <button onclick="closeSettings()" class="close-btn">Tutup</button>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/materi-6.js"></script>
+
+</body>
+</html>

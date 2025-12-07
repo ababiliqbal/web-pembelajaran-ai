@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 2 - Visualisasi Data</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <link rel="stylesheet" href="../css/materi-2.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-id="2">
+
+    <div class="container">
+        <button class="btn-back" onclick="window.location.href='materi.html'">🏠 Menu Utama</button>
+        <h2>2. Visualisasi: Bercerita dengan Data 📊</h2>
+        
+        <div style="background: rgba(33, 150, 243, 0.1); padding: 15px; border-left: 5px solid #2196F3; border-radius: 5px; margin-bottom: 20px;">
+            <p style="margin: 0; font-size: 0.95em;">
+                <strong>Kenapa tidak baca tabel saja?</strong><br>
+                Otak manusia memproses gambar <strong>60.000x lebih cepat</strong> daripada teks! Data jutaan baris tidak mungkin dibaca satu per satu, tapi dengan satu gambar grafik, kita bisa langsung melihat pola: "Oh, penjualannya naik!" atau "Waduh, ini anjlok!".
+            </p>
+        </div>
+
+        <div class="concept-visual">
+            <div class="concept-item"><i class="fas fa-file-csv icon-large" style="color: grey;"></i><span>Data Rumit</span></div>
+            <div class="arrow-anim">➡️</div>
+            <div class="concept-item"><i class="fas fa-palette icon-large" style="color: var(--accent-color);"></i><span>Matplotlib</span></div>
+            <div class="arrow-anim">➡️</div>
+            <div class="concept-item"><i class="fas fa-chart-line icon-large" style="color: orange;"></i><span>Insight!</span></div>
+        </div>
+
+        <hr style="opacity: 0.1; margin: 30px 0;">
+
+        <div class="lab-section">
+            <h3>📈 Lab 1: Grafik Garis (Line Chart)</h3>
+            <div class="tips-box">
+                💡 <strong>Kapan dipakai?</strong> Saat datanya berhubungan dengan <strong>WAKTU</strong> (Perubahan suhu, harga saham, detak jantung).
+            </div>
+            
+            <p>Contoh: Kita ingin melihat perkembangan kecerdasan Robot AI selama 5 hari pelatihan.</p>
+
+            <div class="code-editor">
+                <div class="code-header">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span>1_grafik_garis.py</span>
+                </div>
+                <div class="code-body">
+<span class="kwd">import</span> matplotlib.pyplot <span class="kwd">as</span> plt
+
+<span class="cmt"># Data: Hari ke-X dan Skor Kecerdasan</span>
+hari = [<span class="str">'Senin'</span>, <span class="str">'Selasa'</span>, <span class="str">'Rabu'</span>, <span class="str">'Kamis'</span>, <span class="str">'Jumat'</span>]
+skor = [20, 35, 30, 65, 90]
+
+<span class="cmt"># Gambar Garis</span>
+plt.plot(hari, skor, color=<span class="str">'blue'</span>, marker=<span class="str">'o'</span>)
+plt.title(<span class="str">"Progres Belajar AI"</span>)
+plt.show()
+                </div>
+                <button class="btn-run" onclick="runChart('output1', 'line')">▷ RUN CODE</button>
+            </div>
+
+            <div id="output1" class="console-output" style="display: none;">
+                <div class="loading-spinner">🔄 Menggambar Garis...</div>
+                <div class="result-content" style="display: none;">
+                    <div class="chart-wrapper">
+                        <canvas id="canvasLine"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lab-section">
+            <h3>📊 Lab 2: Grafik Batang (Bar Chart)</h3>
+            <div class="tips-box">
+                💡 <strong>Kapan dipakai?</strong> Saat membandingkan <strong>KATEGORI</strong> (Jumlah penduduk kota, stok buah, kekayaan orang).
+            </div>
+            
+            <p>Contoh: Kita bandingkan jumlah baterai cadangan yang dimiliki 3 Robot berbeda.</p>
+
+            <div class="code-editor">
+                <div class="code-header"><span>2_grafik_batang.py</span></div>
+                <div class="code-body">
+<span class="kwd">import</span> seaborn <span class="kwd">as</span> sns
+
+<span class="cmt"># Data Stok Baterai</span>
+nama = [<span class="str">'Alpha'</span>, <span class="str">'Beta'</span>, <span class="str">'Gamma'</span>]
+stok = [50, 80, 30]
+
+<span class="cmt"># Gambar Batang</span>
+sns.barplot(x=nama, y=stok)
+                </div>
+                <button class="btn-run" onclick="runChart('output2', 'bar')">▷ RUN CODE</button>
+            </div>
+
+            <div id="output2" class="console-output" style="display: none;">
+                <div class="loading-spinner">🔄 Membangun Grafik...</div>
+                <div class="result-content" style="display: none;">
+                    <div class="chart-wrapper">
+                        <div class="bar-container">
+                            <div class="bar-item" style="height: 0;" data-h="50%">
+                                <span class="bar-val">50</span><div class="bar-label">Alpha</div>
+                            </div>
+                            <div class="bar-item" style="height: 0; background: linear-gradient(to top, #ff9800, #ffeb3b);" data-h="80%">
+                                <span class="bar-val">80</span><div class="bar-label">Beta</div>
+                            </div>
+                            <div class="bar-item" style="height: 0; background: linear-gradient(to top, #f44336, #e91e63);" data-h="30%">
+                                <span class="bar-val">30</span><div class="bar-label">Gamma</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lab-section">
+            <h3>✨ Lab 3: Scatter Plot (Sebaran)</h3>
+            <div class="tips-box">
+                💡 <strong>Kapan dipakai?</strong> Untuk melihat <strong>HUBUNGAN (Korelasi)</strong>. Apakah A mempengaruhi B?
+            </div>
+            <p>Contoh: Apakah semakin mahal harga robot (X), semakin cepat larinya (Y)?</p>
+
+            <div class="code-editor">
+                <div class="code-header"><span>3_sebaran.py</span></div>
+                <div class="code-body">
+<span class="kwd">import</span> matplotlib.pyplot <span class="kwd">as</span> plt
+
+<span class="cmt"># Harga (Juta) vs Kecepatan (km/h)</span>
+harga = [10, 20, 30, 40, 50, 60]
+speed = [5, 15, 20, 45, 55, 80]
+
+<span class="cmt"># Gambar Titik Sebaran</span>
+plt.scatter(harga, speed)
+plt.show()
+                </div>
+                <button class="btn-run" onclick="runChart('output3', 'scatter')">▷ RUN CODE</button>
+            </div>
+
+            <div id="output3" class="console-output" style="display: none;">
+                <div class="loading-spinner">🔄 Plotting Data...</div>
+                <div class="result-content" style="display: none;">
+                    <div class="chart-wrapper">
+                        <canvas id="canvasScatter"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="materi-actions">
+            <a href="materi-1.html" class="btn-nav btn-prev">⬅️ Materi 1</a>
+            
+            <div class="custom-select-wrapper" id="jumpMenu">
+                <div class="custom-select-trigger" onclick="toggleJumpMenu()">
+                    <span>🚀 Lompat ke...</span>
+                    <div class="arrow"></div>
+                </div>
+                <div class="custom-options">
+                    <div class="custom-option" onclick="window.location.href='materi-1.html'">🐼 1. Pandas Dasar</div>
+                    <div class="custom-option" onclick="window.location.href='materi-2.html'">📊 2. Visualisasi</div>
+                    <div class="custom-option" onclick="window.location.href='materi-3.html'">✂️ 3. Split Data</div>
+                    <div class="custom-option" onclick="window.location.href='materi-4.html'">🧠 4. Train Test</div>
+                    <div class="custom-option" onclick="window.location.href='materi-5.html'">📈 5. Regresi Linear</div>
+                    <div class="custom-option" onclick="window.location.href='materi-6.html'">📝 6. Evaluasi Model</div>
+                    <div class="custom-option" onclick="window.location.href='materi-7.html'">📐 7. Metrics Error</div>
+                </div>
+            </div>
+
+            <a href="materi-3.html" class="btn-nav btn-next">Materi 3 ➡️</a>
+        </div>
+    </div>
+
+    <div class="nav-container">
+        <div class="nav-menu" id="navMenu">
+            <a href="../index.html" class="nav-item">🏠 Beranda</a>
+            <a href="materi.html" class="nav-item">📚 Menu Materi</a>
+            <div class="nav-item" id="btnSettings">⚙️ Pengaturan</div>
+            <a href="tentang.html" class="nav-item">👥 Tentang</a>
+        </div>
+        <button class="main-btn" id="mainNavBtn">☰</button>
+    </div>
+
+    <div id="settingsModal">
+        <h3>⚙️ Pengaturan</h3>
+        <span class="setting-label">Pilih Tema:</span>
+        <div class="setting-grid">
+            <button class="setting-btn theme-btn" data-theme="light" onclick="setTheme('light')">☀️ Terang</button>
+            <button class="setting-btn theme-btn" data-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
+            <button class="setting-btn theme-btn" data-theme="future" onclick="setTheme('future')">🤖 Future</button>
+            <button class="setting-btn theme-btn" data-theme="feminine" onclick="setTheme('feminine')">🌸 Feminim</button>
+        </div>
+        <span class="setting-label">Efek Klik:</span>
+        <div class="setting-grid">
+            <button class="setting-btn effect-btn" data-effect="binary" onclick="setClickEffect('binary')">101 Biner</button>
+            <button class="setting-btn effect-btn" data-effect="geo" onclick="setClickEffect('geo')">🔺 Geometri</button>
+            <button class="setting-btn effect-btn" data-effect="none" onclick="setClickEffect('none')" style="grid-column: span 2;">🚫 Matikan</button>
+        </div>
+        <button onclick="closeSettings()" class="close-btn">Tutup</button>
+    </div>
+
+    <script src="../js/script.js"></script> <script src="../js/materi-2.js"></script> </body>
+</html>
